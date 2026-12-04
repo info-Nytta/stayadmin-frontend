@@ -1,6 +1,6 @@
 <header class="page-header">
   <a class="logo-part" routerLink="/">
-    <img class="logo-icon" src="icons/stayadmin-logo.svg">
+    <span class="logo-icon" aria-hidden="true"></span>
     <span class="logo-text">StayAdmin</span>
   </a>
   <div class="login-part">
@@ -14,24 +14,38 @@
 
 <div class="full-content">
   <nav class="primary-nav">
-    <a class="primary-nav-item" routerLink="/summary">
-      <img class="nav-icon" src="/icons/attekintes.svg">
+    <a class="primary-nav-item" 
+        routerLink="/summary"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+      <span class="nav-icon icon-summary" aria-hidden="true"></span>
       <span class="nav-text">Áttekintés</span>
     </a>
-    <a class="primary-nav-item" routerLink="/stays">
-      <img class="nav-icon" src="/icons/szallashely.svg">
+    <a class="primary-nav-item" 
+        routerLink="/stays"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+      <span class="nav-icon icon-stays" aria-hidden="true"></span>
       <span class="nav-text">Szálláshelyek</span>
     </a>
-    <a class="primary-nav-item" routerLink="/booking">
-      <img class="nav-icon" src="/icons/naptar.svg">
+    <a class="primary-nav-item" 
+        routerLink="/booking"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+      <span class="nav-icon icon-booking" aria-hidden="true"></span>
       <span class="nav-text">Foglalások</span>
     </a>
-    <a class="primary-nav-item" routerLink="/guests">
-      <img class="nav-icon" src="/icons/vendegek.svg">
+    <a class="primary-nav-item" 
+        routerLink="/guests"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+      <span class="nav-icon icon-guests" aria-hidden="true"></span>
       <span class="nav-text">Vendégek</span>
     </a>
   </nav>
+  <main class="page-content">
   <router-outlet></router-outlet>
+</main>
 </div>
 
 <footer class="page-footer">

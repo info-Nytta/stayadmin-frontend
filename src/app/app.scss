@@ -1,0 +1,178 @@
+/* ==============================
+   Alkalmazás alapelrendezése
+   ============================== */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.full-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
+@media (max-width: 600px) {
+  .full-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==============================
+   Fejléc
+   ============================== */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+}
+
+.logo-part {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary);
+}
+
+.logo-text {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.logo-icon {
+  display: inline-block;
+  width: 30px;
+  height: 36px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-image: url("/icons/stayadmin-logo.svg");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.login-part {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--primary);
+}
+
+@media (max-width: 600px) {
+  .page-header {
+    padding: 12px 16px;
+  }
+
+  .admin-name,
+  .no-mobil {
+    display: none;
+  }
+}
+
+
+/* ==============================
+   Menü
+   ============================== */
+
+.primary-nav {
+  padding: 24px 12px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.primary-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.primary-nav-item:hover,
+.primary-nav-item.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.primary-nav-item.active {
+  font-weight: 600;
+}
+
+/* Menüikonok */
+
+.nav-icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-image: var(--menu-icon);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.icon-summary {
+  --menu-icon: url("/icons/attekintes.svg");
+}
+
+.icon-stays {
+  --menu-icon: url("/icons/szallashely.svg");
+}
+
+.icon-booking {
+  --menu-icon: url("/icons/naptar.svg");
+}
+
+.icon-guests {
+  --menu-icon: url("/icons/vendegek.svg");
+}
+
+@media (max-width: 600px) {
+  .primary-nav {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 8px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+
+/* ==============================
+   Oldaltartalom
+   ============================== */
+
+.page-content {
+  min-width: 0;
+  padding: 24px;
+}
+
+@media (max-width: 600px) {
+  .page-content {
+    padding: 16px;
+  }
+}
+
+
+/* ==============================
+   Lábléc
+   ============================== */
+
+.page-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
