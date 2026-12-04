@@ -1,11 +1,9 @@
 <section>
   <h1>Szálláshelyek</h1>
 
-  <ul>
+  <div class="stays-list">
     @for (item of stays; track item.id) {
-      <li>
-        {{ item.name }} – {{ item.location }}
-      </li>
+      <app-stay-card [stay]="item"></app-stay-card>
     }
-  </ul>
+  </div>
 </section>

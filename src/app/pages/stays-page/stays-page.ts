@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { Stay } from '../../models/stay.model';
+import { StayCard } from '../../components/stay-card/stay-card';
 
 @Component({
   selector: 'app-stays-page',
-  imports: [],
+  imports: [StayCard],
   templateUrl: './stays-page.html',
   styleUrl: './stays-page.scss',
 })

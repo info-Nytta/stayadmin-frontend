@@ -1,0 +1,61 @@
+/* ==============================
+   Kártya alapelrendezése
+   ============================== */
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.stay-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+
+/* ==============================
+   Szálláshely képe
+   ============================== */
+
+.stay-image {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: var(--background);
+}
+
+
+/* ==============================
+   Szálláshely adatai
+   ============================== */
+
+.stay-body {
+  padding: 20px;
+}
+
+.stay-category {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stay-body h2 {
+  margin: 0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.stay-location {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
