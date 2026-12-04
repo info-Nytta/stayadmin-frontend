@@ -1,9 +1,10 @@
 import { Component, Input } from '@angular/core';
 import { Stay } from '../../models/stay.model';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-stay-card',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './stay-card.html',
   styleUrl: './stay-card.scss',
 })

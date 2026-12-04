@@ -1,6 +1,40 @@
 <section>
-  <h1>Szálláshelyek</h1>
+  <!-- Oldalcím és új szálláshely -->
+  <header class="page-heading">
+    <h1>Szálláshelyek</h1>
 
+    <a class="button new-stay-button" routerLink="/stayedit">
+      <span class="add-icon" aria-hidden="true"></span>
+      <span>Új szálláshely</span>
+    </a>
+  </header>
+
+  <!-- Kereső és kategóriaválasztó – egyelőre csak megjelenés -->
+  <div class="filter-bar">
+    <div class="field">
+      <label for="stay-search">Keresés név alapján</label>
+
+      <input
+        type="search"
+        id="stay-search"
+        placeholder="Szálláshely neve…"
+      >
+    </div>
+
+    <div class="field">
+      <label for="stay-category">Kategória</label>
+
+      <select id="stay-category">
+        <option value="">Összes kategória</option>
+        <option value="Hotel">Hotel</option>
+        <option value="Pension">Panzió</option>
+        <option value="Apartment">Apartman</option>
+        <option value="Guesthouse">Vendégház</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Szálláshelyek listája -->
   <div class="stays-list">
     @for (item of stays; track item.id) {
       <app-stay-card [stay]="item"></app-stay-card>

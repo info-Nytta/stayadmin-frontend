@@ -10,6 +10,37 @@
 
     <h2>{{ stay.name }}</h2>
 
-    <p class="stay-location">{{ stay.location }}</p>
+    <p class="stay-location">
+      <span
+        class="stay-icon location-icon"
+        aria-hidden="true"
+      ></span>
+      <span>{{ stay.location }}</span>
+    </p>
+  </div>
+
+  <div class="stay-actions">
+    <a
+      class="button edit-button"
+      routerLink="/stayedit"
+    >
+      <span
+        class="stay-icon edit-icon"
+        aria-hidden="true"
+      ></span>
+      <span>Szerkesztés</span>
+    </a>
+
+    <button
+      class="delete-button"
+      type="button"
+      aria-label="Szálláshely törlése"
+      title="Törlés"
+    >
+      <span
+        class="stay-icon delete-icon"
+        aria-hidden="true"
+      ></span>
+    </button>
   </div>
 </article>
