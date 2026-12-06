@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 @Component({
   imports: [RouterLink],
@@ -7,4 +7,9 @@ import { RouterLink } from '@angular/router';
   styleUrl: './stay-edit-page.scss',
   templateUrl: './stay-edit-page.html',
 })
-export class StayEditPage {}
+export class StayEditPage {
+  private route = inject(ActivatedRoute);
+
+  public stayId = this.route.snapshot.paramMap.get('id');
+
+}

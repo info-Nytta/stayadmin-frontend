@@ -22,7 +22,7 @@
   <div class="stay-actions">
     <a
       class="button edit-button"
-      routerLink="/stayedit"
+      [routerLink]="['/stayedit', stay.id]"
     >
       <span
         class="stay-icon edit-icon"
