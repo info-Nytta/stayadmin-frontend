@@ -1,1 +1,161 @@
-<p>stay-edit-page works!</p>
+<!-- Visszalépés a listához -->
+<a class="back-link" routerLink="/stays">
+  Vissza a szálláshelyekhez
+</a>
+
+<!-- Oldalcím -->
+<header class="editor-heading">
+  <h1>Új szálláshely</h1>
+  <p>Add meg a szálláshely adatait.</p>
+  <p>A *-gal jelölt mezők kitöltése kötelező.</p>
+</header>
+
+<!-- Szálláshelyűrlap -->
+<form class="stay-editor">
+
+   <!-- Alapvető adatok -->
+  <section class="editor-panel basic-panel" aria-labelledby="basic-data-title">
+    <h2 id="basic-data-title">Alapadatok</h2>
+    <div class="form-grid">
+      <div class="field field-full">
+        <label for="stay-name">Név *</label>
+        <input
+          type="text"
+          id="stay-name"
+          name="name"
+          placeholder="Pl. Hotel Panoráma"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="stay-city">Város *</label>
+        <input
+          type="text"
+          id="stay-city"
+          name="location"
+          placeholder="Pl. Eger"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="stay-category">Kategória *</label>
+        <select id="stay-category" name="category" required>
+          <option value="" disabled selected>Válassz kategóriát</option>
+          <option value="Hotel">Hotel</option>
+          <option value="Pension">Panzió</option>
+          <option value="Apartment">Apartman</option>
+          <option value="Guesthouse">Vendégház</option>
+        </select>
+      </div>
+
+      <div class="field field-full">
+        <label for="stay-address">Cím *</label>
+        <input
+          type="text"
+          id="stay-address"
+          name="address"
+          placeholder="Utca, házszám"
+          required
+        >
+      </div>
+
+      <div class="field field-full">
+        <label for="stay-description">Leírás</label>
+        <textarea
+          id="stay-description"
+          name="description"
+          rows="5"
+          placeholder="A szálláshely rövid bemutatása…"
+        ></textarea>
+      </div>
+    </div>
+  </section>
+
+    <!-- Szobaárak -->
+  <section class="editor-panel prices-panel" aria-labelledby="prices-title">
+    <h2 id="prices-title">Szobaárak</h2>
+    <p>Árak szobánként, egy éjszakára.</p>
+
+    <div class="room-prices">
+      <div class="field">
+        <label for="price-standard">Standard szoba *</label>
+        <span class="field-hint">2 férőhely · Ft / éj</span>
+        <input
+          type="number"
+          id="price-standard"
+          name="standardPrice"
+          min="0"
+          step="any"
+          placeholder="0"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="price-superior">Superior szoba *</label>
+        <span class="field-hint">3 férőhely · Ft / éj</span>
+        <input
+          type="number"
+          id="price-superior"
+          name="superiorPrice"
+          min="0"
+          step="any"
+          placeholder="0"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="price-family">Családi szoba *</label>
+        <span class="field-hint">4 férőhely · Ft / éj</span>
+        <input
+          type="number"
+          id="price-family"
+          name="familyPrice"
+          min="0"
+          step="any"
+          placeholder="0"
+          required
+        >
+      </div>
+    </div>
+
+    <p class="field-hint">
+      Mindhárom árat add meg. A legkisebb megengedett érték 0 Ft.
+    </p>
+  </section>
+
+  <!-- Kép és előnézet -->
+  <section class="editor-panel image-panel" aria-labelledby="image-title">
+    <h2 id="image-title">Szálláshely képe</h2>
+
+    <div class="field">
+      <label for="stay-image-url">Kép URL</label>
+      <input
+        type="url"
+        id="stay-image-url"
+        name="imageUrl"
+        placeholder="https://pelda.hu/szallashely.jpg"
+      >
+    </div>
+
+    <p class="field-hint">A szálláshelyet bemutató kép webcíme.</p>
+
+    <div class="image-placeholder">
+      <img src="/icons/kep.svg" alt="" width="36" height="36">
+      <span>Képelőnézet</span>
+    </div>
+  </section>
+
+  <!-- Űrlapműveletek -->
+  <div class="editor-actions">
+    <a class="button" routerLink="/stays">Mégse</a>
+
+    <button class="button save-button" type="button">
+      Mentés
+    </button>
+  </div>
+
+</form>
