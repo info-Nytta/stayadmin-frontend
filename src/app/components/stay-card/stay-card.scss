@@ -1,0 +1,143 @@
+/* ==============================
+   Kártya alapelrendezése
+   ============================== */
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.stay-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+
+/* ==============================
+   Szálláshely képe
+   ============================== */
+
+.stay-image {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: var(--background);
+}
+
+
+/* ==============================
+   Szálláshely adatai
+   ============================== */
+
+.stay-body {
+  flex: 1;
+  padding: 20px;
+}
+
+.stay-category {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stay-body h2 {
+  margin: 0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.stay-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ==============================
+   Kártyaműveletek
+   ============================== */
+
+.stay-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 20px 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.edit-button {
+  flex: 1;
+  min-height: 44px;
+  border-color: var(--field-border);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.edit-button:focus-visible,
+.delete-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+
+/* ==============================
+   Kártyaikonok
+   ============================== */
+
+.stay-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  mask-image: var(--stay-icon);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.location-icon {
+  --stay-icon: url("/icons/helyszin.svg");
+  width: 16px;
+  height: 16px;
+}
+.edit-icon {
+  --stay-icon: url("/icons/szerkesztes.svg");
+}
+.delete-icon {
+  --stay-icon: url("/icons/torles.svg");
+}

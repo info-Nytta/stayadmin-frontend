@@ -14,12 +14,12 @@
   grid-template-columns: 220px minmax(0, 1fr);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 800px) {
   .full-content {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
 }
-
 
 /* ==============================
    Fejléc
@@ -137,13 +137,36 @@
   --menu-icon: url("/icons/vendegek.svg");
 }
 
-@media (max-width: 600px) {
+/* 800 px-ig: vízszintes menü a fejléc alatt */
+
+@media (max-width: 800px) {
   .primary-nav {
     display: flex;
-    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
     padding: 8px;
     border-right: none;
     border-bottom: 1px solid var(--border);
+  }
+}
+
+
+/* 600 px alatt: csak nagyobb ikonok */
+
+@media (width < 600px) {
+  .primary-nav-item {
+    flex: 1;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .primary-nav-item .nav-text {
+    display: none;
+  }
+
+  .nav-icon {
+    width: 28px;
+    height: 28px;
   }
 }
 
