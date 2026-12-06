@@ -26,8 +26,12 @@ export const routes: Routes = [
         component: LoginPage,
     },
     {
-        path: 'stayedit',
+        path: 'stayedit',       // új szálláshely hozzáadása
         component: StayEditPage,
+    },
+    { 
+        path: 'stayedit/:id',   // id azonosítójú szálláshely szerkesztése
+        component: StayEditPage 
     },
     {
         path: 'stays',
