@@ -123,6 +123,12 @@ a {
   font-size: 13px;
 }
 
+.field-error {
+  color: var(--danger);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+
 /* ==============================
    Közös gombok
    ============================== */

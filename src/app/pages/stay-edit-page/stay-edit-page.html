@@ -11,7 +11,7 @@
 </header>
 
 <!-- Szálláshelyűrlap -->
-<form class="stay-editor">
+<form class="stay-editor" [formGroup]="stayForm" (ngSubmit)="onSubmit()">
 
    <!-- Alapvető adatok -->
   <section class="editor-panel basic-panel" aria-labelledby="basic-data-title">
@@ -23,9 +23,15 @@
           type="text"
           id="stay-name"
           name="name"
+          formControlName="name"
           placeholder="Pl. Hotel Panoráma"
-          required
-        >
+          required>
+        @if (
+          stayForm.controls.name.touched &&
+          stayForm.controls.name.hasError('required')
+          ) {
+            <p class="field-error">A szálláshely nevét kötelező megadni.</p>
+        }
       </div>
 
       <div class="field">
@@ -34,20 +40,36 @@
           type="text"
           id="stay-city"
           name="location"
+          formControlName="location"
           placeholder="Pl. Eger"
-          required
-        >
+          required>
+        @if (
+            stayForm.controls.location.touched &&
+            stayForm.controls.location.hasError('required')
+          ) {
+            <p class="field-error">A várost kötelező megadni.</p>
+        }
       </div>
 
       <div class="field">
         <label for="stay-category">Kategória *</label>
-        <select id="stay-category" name="category" required>
-          <option value="" disabled selected>Válassz kategóriát</option>
+        <select 
+          id="stay-category" 
+          name="category" 
+          formControlName="category"
+          required>
+          <option value="" disabled>Válassz kategóriát</option>
           <option value="Hotel">Hotel</option>
           <option value="Pension">Panzió</option>
           <option value="Apartment">Apartman</option>
           <option value="Guesthouse">Vendégház</option>
         </select>
+        @if (
+            stayForm.controls.category.touched &&
+            stayForm.controls.category.hasError('required')
+          ) {
+            <p class="field-error">Válassz kategóriát.</p>
+        }
       </div>
 
       <div class="field field-full">
@@ -56,9 +78,15 @@
           type="text"
           id="stay-address"
           name="address"
+          formControlName="address"
           placeholder="Utca, házszám"
-          required
-        >
+          required>
+        @if (
+            stayForm.controls.address.touched &&
+            stayForm.controls.address.hasError('required')
+          ) {
+            <p class="field-error">A címet kötelező megadni.</p>
+        }
       </div>
 
       <div class="field field-full">
@@ -66,9 +94,10 @@
         <textarea
           id="stay-description"
           name="description"
+          formControlName="description"
           rows="5"
-          placeholder="A szálláshely rövid bemutatása…"
-        ></textarea>
+          placeholder="A szálláshely rövid bemutatása…">
+        </textarea>
       </div>
     </div>
   </section>
@@ -78,7 +107,7 @@
     <h2 id="prices-title">Szobaárak</h2>
     <p>Árak szobánként, egy éjszakára.</p>
 
-    <div class="room-prices">
+    <div class="room-prices" formGroupName="roomPrices">
       <div class="field">
         <label for="price-standard">Standard szoba *</label>
         <span class="field-hint">2 férőhely · Ft / éj</span>
@@ -86,11 +115,18 @@
           type="number"
           id="price-standard"
           name="standardPrice"
+          formControlName="Standard"
           min="0"
           step="any"
           placeholder="0"
-          required
-        >
+          required>
+        @if (stayForm.controls.roomPrices.controls.Standard.touched) {
+          @if (stayForm.controls.roomPrices.controls.Standard.hasError('required')) {
+            <p class="field-error">A Standard szoba árát kötelező megadni.</p>
+          } @else if (stayForm.controls.roomPrices.controls.Standard.hasError('min')) {
+            <p class="field-error">Az ár nem lehet negatív.</p>
+          }
+        }
       </div>
 
       <div class="field">
@@ -100,11 +136,18 @@
           type="number"
           id="price-superior"
           name="superiorPrice"
+          formControlName="Superior"
           min="0"
           step="any"
           placeholder="0"
-          required
-        >
+          required>
+        @if (stayForm.controls.roomPrices.controls.Superior.touched) {
+          @if (stayForm.controls.roomPrices.controls.Superior.hasError('required')) {
+            <p class="field-error">A Superior szoba árát kötelező megadni.</p>
+          } @else if (stayForm.controls.roomPrices.controls.Superior.hasError('min')) {
+            <p class="field-error">Az ár nem lehet negatív.</p>
+          }
+        }
       </div>
 
       <div class="field">
@@ -114,11 +157,18 @@
           type="number"
           id="price-family"
           name="familyPrice"
+          formControlName="Family"
           min="0"
           step="any"
           placeholder="0"
-          required
-        >
+          required>
+        @if (stayForm.controls.roomPrices.controls.Family.touched) {
+          @if (stayForm.controls.roomPrices.controls.Family.hasError('required')) {
+            <p class="field-error">A családi szoba árát kötelező megadni.</p>
+          } @else if (stayForm.controls.roomPrices.controls.Family.hasError('min')) {
+            <p class="field-error">Az ár nem lehet negatív.</p>
+          }
+        }
       </div>
     </div>
 
@@ -137,25 +187,43 @@
         type="url"
         id="stay-image-url"
         name="imageUrl"
+        formControlName="imageUrl"
         placeholder="https://pelda.hu/szallashely.jpg"
       >
     </div>
 
     <p class="field-hint">A szálláshelyet bemutató kép webcíme.</p>
 
-    <div class="image-placeholder">
-      <img src="/icons/kep.svg" alt="" width="36" height="36">
-      <span>Képelőnézet</span>
-    </div>
+    @if (stayForm.controls.imageUrl.value) {
+      <img
+        class="image-preview"
+        [src]="stayForm.controls.imageUrl.value"
+        alt="A szálláshely képe"
+      >
+    } @else {
+      <div class="image-placeholder">
+        <img src="/icons/kep.svg" alt="" width="36" height="36">
+        <span>Képelőnézet</span>
+      </div>
+    }
   </section>
 
   <!-- Űrlapműveletek -->
   <div class="editor-actions">
     <a class="button" routerLink="/stays">Mégse</a>
 
-    <button class="button save-button" type="button">
+    <button class="button save-button" type="submit">
       Mentés
     </button>
   </div>
 
 </form>
+
+<p>Beírt név: {{ stayForm.controls.name.value }}</p>
+<p>Beírt város: {{ stayForm.controls.location.value }}</p>
+<p>Kiválasztott kategória: {{ stayForm.controls.category.value }}</p>
+<p>Beírt cím: {{ stayForm.controls.address.value }}</p>
+<p>Beírt leírás: {{ stayForm.controls.description.value }}</p>
+<p>Standard ár: {{ stayForm.controls.roomPrices.controls.Standard.value }}</p>
+<p>Superior ár: {{ stayForm.controls.roomPrices.controls.Superior.value }}</p>
+<p>Családi ár: {{ stayForm.controls.roomPrices.controls.Family.value }}</p>
