@@ -75,7 +75,6 @@
   <section class="recent-bookings" aria-labelledby="recent-bookings-title">
     <header class="recent-bookings-heading">
       <h2 id="recent-bookings-title">Legutóbbi foglalások</h2>
-      <span>Legfeljebb 4</span>
     </header>
 
     <div class="table-wrapper">
@@ -112,10 +111,37 @@
   </section>
 
 
-  <!-- <p>Kiválasztott azonosító: {{ selectedStayId || 'összes' }}</p> 
+  <section class="upcoming-arrivals" aria-labelledby="upcoming-title">
+    <header class="upcoming-heading">
+      <h2 id="upcoming-title">Közelgő érkezések</h2>
+      <p>A következő 2 napban</p>
+    </header>
+
+  <div class="arrival-grid">
+    @for (arrival of selectedUpcomingArrivals; track arrival.id) {
+      <app-arrival-card [arrival]="arrival"></app-arrival-card>
+    } @empty {
+      <p class="arrival-empty">
+        A következő két napban nincs érkezés.
+      </p>
+    }
+  </div>
+
+
+  </section>
+
+  <!-- 
+  <p>Kiválasztott azonosító: {{ selectedStayId || 'összes' }}</p> 
   @for (booking of selectedRecentBookings; track booking.id) {
     <p>{{ booking.id }} – {{ booking.guestName }}</p>
   }
-  -->
+  @for (arrival of selectedUpcomingArrivals; track arrival.id) {
+    <p>
+      {{ arrival.guestName }} –
+      {{ arrival.date | date:'yyyy.MM.dd.' }}
+    </p>
+  } @empty {
+    <p>A következő két napban nincs érkezés.</p>
+  } -->
 
 </section>

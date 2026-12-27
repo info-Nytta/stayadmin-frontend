@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import { TodaySummary, RecentBooking } from '../../models/summary.model';
+import { TodaySummary, RecentBooking, UpcomingArrival } from '../../models/summary.model';
 import { DatePipe } from '@angular/common';
+import { ArrivalCard } from '../../components/arrival-card/arrival-card';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, ArrivalCard],
   selector: 'app-summary-page',
   styleUrl: './summary-page.scss',
   templateUrl: './summary-page.html',
@@ -82,7 +83,25 @@ export class SummaryPage {
     return filtered.slice(0, 4);
   }
 
+  // szűrés, rendezés a következő két napra
+  public get selectedUpcomingArrivals(): UpcomingArrival[] {
+    const tomorrow = this.dateFromToday(1);
+    const dayAfterTomorrow = this.dateFromToday(2);
 
+    const filtered = this.upcomingArrivals.filter(
+      arrival =>
+        (
+          this.selectedStayId === '' ||
+          arrival.propertyId === this.selectedStayId
+        ) &&
+        arrival.date >= tomorrow &&
+        arrival.date <= dayAfterTomorrow
+    );
+
+    return filtered.sort(
+      (a, b) => a.date.localeCompare(b.date)
+    );
+  }
 
 
 
@@ -142,6 +161,53 @@ export class SummaryPage {
   ];
 
 
+  public upcomingArrivals: UpcomingArrival[] = [
+    {
+      id: '1051',
+      propertyId: '1',
+      imageUrl: '/icons/szallashely.svg',
+      guestName: 'Kovács Anna',
+      propertyName: 'Levendula Hotel',
+      date: this.dateFromToday(1),
+    },
+    {
+      id: '1052',
+      propertyId: '2',
+      imageUrl: '/icons/szallashely.svg',
+      guestName: 'Tóth Dóra',
+      propertyName: 'Panoráma Panzió',
+      date: this.dateFromToday(2),
+    },
+    {
+      id: '1053',
+      propertyId: '1',
+      imageUrl: '/icons/szallashely.svg',
+      guestName: 'Nagy Péter',
+      propertyName: 'Levendula Hotel',
+      date: this.dateFromToday(4),
+    },
+    {
+      id: '1054',
+      propertyId: '2',
+      imageUrl: '/icons/szallashely.svg',
+      guestName: 'Szabó Eszter',
+      propertyName: 'Panoráma Panzió',
+      date: this.dateFromToday(-1),
+    },
+  ];
+
+
+  // ezt csak addik kell, amíg statikus adatokkal tesztelünk
+  private dateFromToday(days: number): string {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  }
 
 
 

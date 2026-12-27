@@ -13,3 +13,12 @@ export interface RecentBooking {
   end: string;
   createdAt: string;
 }
+
+export interface UpcomingArrival {
+  id: string;
+  propertyId: string;
+  imageUrl: string;
+  guestName: string;
+  propertyName: string;
+  date: string;
+}
