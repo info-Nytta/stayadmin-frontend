@@ -2,17 +2,19 @@
    Oldalcím és új szálláshely
    ============================== */
 
-.page-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-}
+// ezek átkerültek a közösbe 
+//
+//.page-heading {
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
+//   gap: 16px;
+//   margin-bottom: 24px;
+// }
 
-h1 {
-  margin: 0;
-}
+// h1 {
+//   margin: 0;
+// }
 
 .new-stay-button {
   background: var(--primary);

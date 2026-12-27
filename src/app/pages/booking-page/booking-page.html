@@ -1,1 +1,157 @@
-<p>Foglalások</p>
+<section>
+  <header class="page-heading">
+    <h1>Foglalások</h1>
+  </header>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+        <span
+        class="summary-icon summary-icon-calendar"
+        aria-hidden="true"
+        ></span>
+        <div class="summary-content">
+            <span>Összes foglalás</span>
+            <strong>{{ bookings.length }}</strong>
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <span
+        class="summary-icon summary-icon-clock"
+        aria-hidden="true"
+        ></span>
+
+        <div class="summary-content">
+            <span>Függőben</span>
+            <strong>{{ pendingCount }}</strong>
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <span
+        class="summary-icon summary-icon-check"
+        aria-hidden="true"
+        ></span>
+
+        <div class="summary-content">
+            <span>Visszaigazolt</span>
+            <strong>{{ confirmedCount }}</strong>
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <span
+        class="summary-icon summary-icon-close"
+        aria-hidden="true"
+        ></span>
+
+        <div class="summary-content">
+        <span>Lemondva</span>
+        <strong>{{ cancelledCount }}</strong>
+        </div>
+    </div>
+  </div>
+
+<section class="booking-panel" aria-labelledby="booking-list-title">
+  <header class="booking-panel-heading">
+    <h2 id="booking-list-title">Foglalások listája</h2>
+    <span>{{ filteredBookings.length }} foglalás</span>
+  </header>
+
+  <div class="field booking-filter">
+    <label for="booking-status">Státusz</label>
+
+    <select
+        id="booking-status"
+        #statusFilter
+        [value]="selectedStatus"
+        (change)="selectedStatus = statusFilter.value"
+    >
+        <option value="">Összes</option>
+        <option value="Pending">Függőben</option>
+        <option value="Confirmed">Visszaigazolt</option>
+        <option value="Cancelled">Lemondva</option>
+    </select>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="data-table bookings-table">
+        <colgroup>
+            <col class="col-guest">
+            <col class="col-property">
+            <col class="col-arrival">
+            <col class="col-departure">
+            <col class="col-status">
+            <col class="col-actions">
+        </colgroup>
+        <thead>
+            <tr>
+                <th scope="col">Vendég</th>
+                <th scope="col">Szálláshely</th>
+                <th scope="col">Érkezés</th>
+                <th scope="col">Távozás</th>
+                <th scope="col">Státusz</th>
+                <th scope="col">Műveletek</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (booking of filteredBookings; track booking.id) {
+            <tr>
+                <td><strong>{{ booking.guestName }}</strong></td>
+                <td>{{ booking.propertyName }}</td>
+                <td>{{ booking.start | date:'yyyy. MM. dd.' }}</td>
+                <td>{{ booking.end | date:'yyyy. MM. dd.' }}</td>
+                <td>
+                    <span class="status-badge"
+                        [class.status-pending]="booking.status === 'Pending'"
+                        [class.status-confirmed]="booking.status === 'Confirmed'"
+                        [class.status-cancelled]="booking.status === 'Cancelled'"
+                    >
+                        <span class="status-icon" aria-hidden="true"></span>
+                        {{ statusLabels[booking.status] }}
+                    </span>
+                </td>
+                <td>
+                    <div class="booking-actions">
+                        @if (booking.status === 'Pending') {
+                            <button class="button confirm-button" 
+                                type="button"
+                                aria-label="Visszaigazolás"
+                                title="Visszaigazolás"
+                                (click)="confirmBooking(booking)"
+                            >
+                                <span class="booking-action-icon" aria-hidden="true"></span>
+                                <span class="action-label">Visszaigazolás</span>
+                            </button>
+                        }
+
+                        @if (
+                            booking.status === 'Pending' ||
+                            booking.status === 'Confirmed'
+                        ) {
+                            <button class="button cancel-button" 
+                                type="button"
+                                aria-label="Lemondás"
+                                title="Lemondás"
+                                (click)="cancelBooking(booking)"
+                            >
+                            <span class="booking-action-icon" aria-hidden="true"></span>
+                            <span class="action-label">Lemondás</span>
+                            </button>
+                        }
+                    </div>
+                </td>
+            </tr>
+            } @empty {
+            <tr>
+                <td colspan="6" class="table-empty">
+                Nincs a szűrésnek megfelelő foglalás.
+                </td>
+            </tr>
+            }
+      </tbody>
+    </table>
+  </div>
+  </section>
+</section>
