@@ -100,8 +100,8 @@
             <tr>
                 <td><strong>{{ booking.guestName }}</strong></td>
                 <td>{{ booking.propertyName }}</td>
-                <td>{{ booking.start }}</td>
-                <td>{{ booking.end }}</td>
+                <td>{{ booking.start | date:'yyyy. MM. dd.' }}</td>
+                <td>{{ booking.end | date:'yyyy. MM. dd.' }}</td>
                 <td>
                     <span class="status-badge"
                         [class.status-pending]="booking.status === 'Pending'"
@@ -119,6 +119,7 @@
                                 type="button"
                                 aria-label="Visszaigazolás"
                                 title="Visszaigazolás"
+                                (click)="confirmBooking(booking)"
                             >
                                 <span class="booking-action-icon" aria-hidden="true"></span>
                                 <span class="action-label">Visszaigazolás</span>
@@ -133,6 +134,7 @@
                                 type="button"
                                 aria-label="Lemondás"
                                 title="Lemondás"
+                                (click)="cancelBooking(booking)"
                             >
                             <span class="booking-action-icon" aria-hidden="true"></span>
                             <span class="action-label">Lemondás</span>
@@ -141,8 +143,14 @@
                     </div>
                 </td>
             </tr>
+            } @empty {
+            <tr>
+                <td colspan="6" class="table-empty">
+                Nincs a szűrésnek megfelelő foglalás.
+                </td>
+            </tr>
             }
-        </tbody>
+      </tbody>
     </table>
   </div>
   </section>

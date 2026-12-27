@@ -226,6 +226,13 @@ h1 {
   background: var(--background);
 }
 
+.data-table .table-empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+
 /* ==============================
    Státuszcímkék
    ============================== */

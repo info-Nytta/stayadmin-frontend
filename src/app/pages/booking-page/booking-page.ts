@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { Booking } from '../../models/booking.model';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [DatePipe],
   selector: 'app-booking-page',
   styleUrl: './booking-page.scss',
   templateUrl: './booking-page.html',
@@ -69,5 +70,33 @@ export class BookingPage {
       ).length;
     }
 
+    public confirmBooking(booking: Booking): void {
+      if (booking.status !== 'Pending') {
+        return;
+      }
+      const confirmed = confirm(
+        `Biztosan visszaigazolod ${booking.guestName} foglalását?`
+      );
+      if (!confirmed) {
+        return;
+      }
+      booking.status = 'Confirmed';
+    }
+
+    public cancelBooking(booking: Booking): void {
+      if (
+        booking.status !== 'Pending' &&
+        booking.status !== 'Confirmed'
+      ) {
+        return;
+      }
+      const confirmed = confirm(
+        `Biztosan lemondod ${booking.guestName} foglalását?`
+      );
+      if (!confirmed) {
+        return;
+      }
+      booking.status = 'Cancelled';
+    }
 
 }
