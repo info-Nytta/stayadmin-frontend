@@ -1,0 +1,159 @@
+/* Foglalási lista panelje */
+
+.booking-panel {
+  min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.booking-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.booking-panel-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.booking-panel-heading span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Státuszszűrő */
+
+.booking-filter {
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: 24px;
+}
+
+/* A közös panelen belül nem kell külön külső táblázatkeret */
+
+.booking-panel .table-wrapper {
+  border: none;
+}
+
+@media (max-width: 600px) {
+  .booking-panel {
+    padding: 16px;
+  }
+}
+
+
+.bookings-table {
+  min-width: 1000px;
+}
+
+.col-guest {
+  width: 15%;
+}
+
+.col-property {
+  width: 15%;
+}
+
+.col-arrival,
+.col-departure {
+  width: 12%;
+}
+
+.col-status {
+  width: 14%;
+}
+
+.col-actions {
+  width: 32%;
+}
+
+.bookings-table td {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+
+/* Műveleti gombok */
+
+.booking-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  container-type: inline-size;
+  container-name: booking-actions;
+}
+
+.booking-actions .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  white-space: nowrap;
+    background-color: var(--surface);
+}
+
+.booking-actions .button:hover {
+    cursor: pointer;
+}
+
+.booking-actions .confirm-button {
+  color: var(--success);
+}
+
+.booking-actions .confirm-button:hover {
+  background: var(--success);
+    color: var(--success-soft)
+}
+
+.booking-actions .cancel-button {
+  color: var(--danger);
+}
+
+.booking-actions .cancel-button:hover {
+  background: var(--danger);
+    color: var(--danger-soft)    
+}
+
+@container booking-actions (max-width: 300px) {
+  .booking-actions .action-label {
+    display: none;
+  }
+
+  .booking-actions .button {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+  }
+}
+
+/* Gombikonok */
+
+.booking-action-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.confirm-button .booking-action-icon {
+  mask-image: url("/icons/pipa.svg");
+}
+
+.cancel-button .booking-action-icon {
+  mask-image: url("/icons/bezaras.svg");
+}

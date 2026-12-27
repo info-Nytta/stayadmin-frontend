@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Booking } from '../../models/booking.model';
 
 @Component({
   imports: [],
@@ -6,4 +7,67 @@ import { Component } from '@angular/core';
   styleUrl: './booking-page.scss',
   templateUrl: './booking-page.html',
 })
-export class BookingPage {}
+export class BookingPage {
+
+  public bookings: Booking[] = [
+      {
+        id: '1',
+        guestName: 'Kovács Anna',
+        propertyName: 'Levendula Hotel',
+        start: '2027-01-10',
+        end: '2027-01-13',
+        status: 'Pending',
+      },
+      {
+        id: '2',
+        guestName: 'Nagy Péter',
+        propertyName: 'Panoráma Panzió',
+        start: '2027-01-15',
+        end: '2027-01-18',
+        status: 'Confirmed',
+      },
+      {
+        id: '3',
+        guestName: 'Szabó Eszter',
+        propertyName: 'Levendula Hotel',
+        start: '2027-01-20',
+        end: '2027-01-22',
+        status: 'Cancelled',
+      },
+    ];
+
+    public statusLabels = {
+      Pending: 'Függőben',
+      Confirmed: 'Visszaigazolt',
+      Cancelled: 'Lemondva',
+    };
+
+    public selectedStatus = '';
+    public get filteredBookings(): Booking[] {
+      return this.bookings.filter(
+        booking =>
+          this.selectedStatus === '' ||
+          booking.status === this.selectedStatus
+      );
+    }
+
+    public get pendingCount(): number {
+      return this.bookings.filter(
+        booking => booking.status === 'Pending'
+      ).length;
+    }
+
+    public get confirmedCount(): number {
+      return this.bookings.filter(
+        booking => booking.status === 'Confirmed'
+      ).length;
+    }
+
+    public get cancelledCount(): number {
+      return this.bookings.filter(
+        booking => booking.status === 'Cancelled'
+      ).length;
+    }
+
+
+}
