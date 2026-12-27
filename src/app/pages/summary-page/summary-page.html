@@ -1,1 +1,147 @@
-<p>summary-page works!</p>
+<section>
+  <header class="summary-heading">
+    <div>
+        <h1>Áttekintés</h1>
+        <p class="summary-date">{{ todayLabel }}</p>
+    </div>
+
+    <div class="field summary-filter">
+      <label for="summary-stay">Szálláshely</label>
+
+      <select
+        id="summary-stay"
+        #staySelect
+        [value]="selectedStayId"
+        (change)="selectedStayId = staySelect.value"
+        >
+        <option value="">Összes szálláshely</option>
+        <option value="1">Levendula Hotel · Budapest</option>
+        <option value="2">Panoráma Panzió · Eger</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="summary-grid overview-summary">
+
+    <div class="summary-card">
+      <span
+        class="summary-icon summary-icon-calendar"
+        aria-hidden="true"
+      ></span>
+
+      <div class="summary-content">
+        <span>Összes foglalás</span>
+        <strong>{{ selectedTotalBookings }}</strong>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <span
+        class="summary-icon summary-icon-calendar"
+        aria-hidden="true"
+      ></span>
+
+      <div class="summary-content">
+        <span>Mai foglalások</span>
+        <strong>{{ selectedToday.booked }}</strong>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <span
+        class="summary-icon summary-icon-arrival"
+        aria-hidden="true"
+      ></span>
+
+      <div class="summary-content">
+        <span>Mai érkezések</span>
+        <strong>{{ selectedToday.checkIns }}</strong>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <span
+        class="summary-icon summary-icon-departure"
+        aria-hidden="true"
+      ></span>
+
+      <div class="summary-content">
+        <span>Mai távozások</span>
+        <strong>{{ selectedToday.checkOuts }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <section class="recent-bookings" aria-labelledby="recent-bookings-title">
+    <header class="recent-bookings-heading">
+      <h2 id="recent-bookings-title">Legutóbbi foglalások</h2>
+    </header>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Azonosító</th>
+            <th scope="col">Vendég</th>
+            <th scope="col">Szálláshely</th>
+            <th scope="col">Érkezés</th>
+            <th scope="col">Távozás</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (booking of selectedRecentBookings; track booking.id) {
+            <tr>
+              <td class="booking-id">#{{ booking.id }}</td>
+              <td><strong>{{ booking.guestName }}</strong></td>
+              <td>{{ booking.propertyName }}</td>
+              <td>{{ booking.start | date:'yyyy. MM. dd.' }}</td>
+              <td>{{ booking.end | date:'yyyy. MM. dd.' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="table-empty">
+                Ehhez a szálláshelyhez még nincs foglalás.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <section class="upcoming-arrivals" aria-labelledby="upcoming-title">
+    <header class="upcoming-heading">
+      <h2 id="upcoming-title">Közelgő érkezések</h2>
+      <p>A következő 2 napban</p>
+    </header>
+
+  <div class="arrival-grid">
+    @for (arrival of selectedUpcomingArrivals; track arrival.id) {
+      <app-arrival-card [arrival]="arrival"></app-arrival-card>
+    } @empty {
+      <p class="arrival-empty">
+        A következő két napban nincs érkezés.
+      </p>
+    }
+  </div>
+
+
+  </section>
+
+  <!-- 
+  <p>Kiválasztott azonosító: {{ selectedStayId || 'összes' }}</p> 
+  @for (booking of selectedRecentBookings; track booking.id) {
+    <p>{{ booking.id }} – {{ booking.guestName }}</p>
+  }
+  @for (arrival of selectedUpcomingArrivals; track arrival.id) {
+    <p>
+      {{ arrival.guestName }} –
+      {{ arrival.date | date:'yyyy.MM.dd.' }}
+    </p>
+  } @empty {
+    <p>A következő két napban nincs érkezés.</p>
+  } -->
+
+</section>

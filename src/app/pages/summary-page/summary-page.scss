@@ -1,0 +1,152 @@
+.summary-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.summary-filter {
+  width: 100%;
+  max-width: 375px;
+}
+
+@media (max-width: 600px) {
+  .summary-heading {
+    flex-direction: column;
+  }
+
+  .summary-filter {
+    max-width: none;
+  }
+}
+
+
+.summary-date {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* Érkezés és távozás ikonja */
+
+.summary-card .summary-icon-arrival {
+  mask-image: url("/icons/belepes.svg");
+}
+
+.summary-card .summary-icon-departure {
+  mask-image: url("/icons/kilepes.svg");
+}
+
+@media (max-width: 1000px) {
+  .summary-grid.overview-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .summary-grid.overview-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Legutóbbi foglalások */
+
+.recent-bookings {
+  min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.recent-bookings-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.recent-bookings-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.recent-bookings-heading span,
+.booking-id {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.recent-bookings .table-wrapper {
+  border: none;
+}
+
+@media (max-width: 600px) {
+  .recent-bookings {
+    padding: 16px;
+  }
+}
+
+
+/* Közelgő érkezések panelje */
+
+.upcoming-arrivals {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.upcoming-heading {
+  margin-bottom: 24px;
+}
+
+.upcoming-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.upcoming-heading p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+/* Képes kártyák */
+
+.arrival-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.arrival-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 16px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Reszponzív elrendezés */
+
+@media (max-width: 1100px) {
+  .arrival-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .arrival-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .upcoming-arrivals {
+    padding: 16px;
+  }
+}
