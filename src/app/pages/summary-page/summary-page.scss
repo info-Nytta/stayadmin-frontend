@@ -1,0 +1,52 @@
+.summary-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.summary-filter {
+  width: 100%;
+  max-width: 375px;
+}
+
+@media (max-width: 600px) {
+  .summary-heading {
+    flex-direction: column;
+  }
+
+  .summary-filter {
+    max-width: none;
+  }
+}
+
+
+.summary-date {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* Érkezés és távozás ikonja */
+
+.summary-card .summary-icon-arrival {
+  mask-image: url("/icons/belepes.svg");
+}
+
+.summary-card .summary-icon-departure {
+  mask-image: url("/icons/kilepes.svg");
+}
+
+@media (max-width: 1000px) {
+  .summary-grid.overview-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .summary-grid.overview-summary {
+    grid-template-columns: 1fr;
+  }
+}
