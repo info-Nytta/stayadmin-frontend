@@ -50,3 +50,44 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Legutóbbi foglalások */
+
+.recent-bookings {
+  min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.recent-bookings-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.recent-bookings-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.recent-bookings-heading span,
+.booking-id {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.recent-bookings .table-wrapper {
+  border: none;
+}
+
+@media (max-width: 600px) {
+  .recent-bookings {
+    padding: 16px;
+  }
+}

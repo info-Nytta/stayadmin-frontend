@@ -72,7 +72,50 @@
     </div>
   </div>
 
+  <section class="recent-bookings" aria-labelledby="recent-bookings-title">
+    <header class="recent-bookings-heading">
+      <h2 id="recent-bookings-title">Legutóbbi foglalások</h2>
+      <span>Legfeljebb 4</span>
+    </header>
 
-  <!-- <p>Kiválasztott azonosító: {{ selectedStayId || 'összes' }}</p> -->
-  
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Azonosító</th>
+            <th scope="col">Vendég</th>
+            <th scope="col">Szálláshely</th>
+            <th scope="col">Érkezés</th>
+            <th scope="col">Távozás</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (booking of selectedRecentBookings; track booking.id) {
+            <tr>
+              <td class="booking-id">#{{ booking.id }}</td>
+              <td><strong>{{ booking.guestName }}</strong></td>
+              <td>{{ booking.propertyName }}</td>
+              <td>{{ booking.start | date:'yyyy. MM. dd.' }}</td>
+              <td>{{ booking.end | date:'yyyy. MM. dd.' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="table-empty">
+                Ehhez a szálláshelyhez még nincs foglalás.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- <p>Kiválasztott azonosító: {{ selectedStayId || 'összes' }}</p> 
+  @for (booking of selectedRecentBookings; track booking.id) {
+    <p>{{ booking.id }} – {{ booking.guestName }}</p>
+  }
+  -->
+
 </section>

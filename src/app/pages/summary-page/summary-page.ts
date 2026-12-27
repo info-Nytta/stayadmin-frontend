@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
-import { TodaySummary } from '../../models/today-summary.model';
+import { TodaySummary, RecentBooking } from '../../models/summary.model';
+import { DatePipe } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [DatePipe],
   selector: 'app-summary-page',
   styleUrl: './summary-page.scss',
   templateUrl: './summary-page.html',
@@ -64,5 +65,87 @@ export class SummaryPage {
     }
     return total;
   }
+
+
+  // szűrés, rendezés, 4 legfrissebbre
+  public get selectedRecentBookings(): RecentBooking[] {
+    const filtered = this.recentBookings.filter(
+      booking =>
+        this.selectedStayId === '' ||
+        booking.propertyId === this.selectedStayId
+    );
+    filtered.sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() -
+        new Date(a.createdAt).getTime()
+    );
+    return filtered.slice(0, 4);
+  }
+
+
+
+
+
+
+
+
+
+
+// ideiglenes adatok az ellenőrzéshez
+
+  public recentBookings: RecentBooking[] = [
+    {
+      id: '1048',
+      guestName: 'Kovács Anna',
+      propertyId: '1',
+      propertyName: 'Levendula Hotel',
+      start: '2027-01-10',
+      end: '2027-01-13',
+      createdAt: '2026-12-27T10:30:00',
+    },
+    {
+      id: '1047',
+      guestName: 'Nagy Péter',
+      propertyId: '2',
+      propertyName: 'Panoráma Panzió',
+      start: '2027-01-15',
+      end: '2027-01-18',
+      createdAt: '2026-12-27T09:15:00',
+    },
+    {
+      id: '1046',
+      guestName: 'Tóth Dóra',
+      propertyId: '1',
+      propertyName: 'Levendula Hotel',
+      start: '2027-01-08',
+      end: '2027-01-11',
+      createdAt: '2026-12-26T16:00:00',
+    },
+    {
+      id: '1045',
+      guestName: 'Szabó Eszter',
+      propertyId: '2',
+      propertyName: 'Panoráma Panzió',
+      start: '2027-01-20',
+      end: '2027-01-22',
+      createdAt: '2026-12-26T11:45:00',
+    },
+    {
+      id: '1044',
+      guestName: 'Kiss Tamás',
+      propertyId: '1',
+      propertyName: 'Levendula Hotel',
+      start: '2027-02-01',
+      end: '2027-02-05',
+      createdAt: '2026-12-25T14:20:00',
+    },
+  ];
+
+
+
+
+
+
+
 
 }
