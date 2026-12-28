@@ -1,5 +1,7 @@
 <section class="login-card" aria-labelledby="login-title">
-  <h1 id="login-title">Üdv újra!</h1>
+  <div class="login-emblem" aria-hidden="true">
+    <span class="login-icon icon-stay"></span>
+  </div>
 
   <p class="login-description">
     Jelentkezz be a szálláshelyek és a foglalások kezeléséhez.
@@ -8,24 +10,33 @@
   <form [formGroup]="loginForm" (ngSubmit)="login()">
     <div class="field">
       <label for="username">Felhasználónév</label>
-      <input
-        id="username"
-        type="text"
-        formControlName="username"
-        autocomplete="username"
-        placeholder="Add meg a felhasználóneved"
-      >
+      <div class="input-with-icon">
+        <span class="login-icon icon-user" aria-hidden="true"></span>
+
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          autocomplete="username"
+          placeholder="Add meg a felhasználóneved"
+        >
+      </div>
     </div>
 
     <div class="field">
       <label for="password">Jelszó</label>
-      <input
-        id="password"
-        type="password"
-        formControlName="password"
-        autocomplete="current-password"
-        placeholder="Add meg a jelszavad"
-      >
+
+      <div class="input-with-icon">
+        <span class="login-icon icon-lock" aria-hidden="true"></span>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+          placeholder="Add meg a jelszavad"
+        >
+      </div>
     </div>
 
     @if (loginError) {
@@ -35,7 +46,8 @@
     }
 
     <button class="button login-submit" type="submit">
-      Bejelentkezés
+      <span>Bejelentkezés</span>
+      <span class="login-icon icon-arrow" aria-hidden="true"></span>
     </button>
   </form>
 
