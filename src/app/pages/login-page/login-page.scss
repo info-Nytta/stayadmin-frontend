@@ -1,0 +1,122 @@
+:host {
+  display: block;
+  padding: 32px 0;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* A bejelentkező oldal ikonjainak közös beállításai */
+.login-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+/* Kiemelt ikon a kártya tetején */
+.login-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 24px;
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.login-emblem .login-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.icon-stay {
+  mask-image: url("/icons/szallashely.svg");
+}
+
+.login-description {
+  margin: 12px 0 32px;
+  color: var(--muted);
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ikonok az űrlapmezőkben */
+.input-with-icon {
+  position: relative;
+}
+
+.input-with-icon .login-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.input-with-icon input {
+  padding-left: 44px;
+}
+
+.icon-user {
+  mask-image: url("/icons/felhasznalo.svg");
+}
+
+.icon-lock {
+  mask-image: url("/icons/lakat.svg");
+}
+
+
+
+
+.login-submit {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--surface);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-submit:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.login-footer {
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.icon-arrow {
+  mask-image: url("/icons/nyil-jobbra.svg");
+}
+
+@media (max-width: 600px) {
+  .login-card {
+    padding: 24px;
+  }
+}
