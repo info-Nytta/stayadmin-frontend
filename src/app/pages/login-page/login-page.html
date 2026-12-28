@@ -1,1 +1,43 @@
-<p>login-page works!</p>
+<section class="login-card" aria-labelledby="login-title">
+  <h1 id="login-title">Üdv újra!</h1>
+
+  <p class="login-description">
+    Jelentkezz be a szálláshelyek és a foglalások kezeléséhez.
+  </p>
+
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+    <div class="field">
+      <label for="username">Felhasználónév</label>
+      <input
+        id="username"
+        type="text"
+        formControlName="username"
+        autocomplete="username"
+        placeholder="Add meg a felhasználóneved"
+      >
+    </div>
+
+    <div class="field">
+      <label for="password">Jelszó</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        autocomplete="current-password"
+        placeholder="Add meg a jelszavad"
+      >
+    </div>
+
+    @if (loginError) {
+    <p class="field-error" role="alert">
+        {{ loginError }}
+    </p>
+    }
+
+    <button class="button login-submit" type="submit">
+      Bejelentkezés
+    </button>
+  </form>
+
+  <p class="login-footer">Szálláshely-adminisztráció</p>
+</section>
