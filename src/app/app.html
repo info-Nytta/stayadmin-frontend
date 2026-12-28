@@ -3,54 +3,65 @@
     <span class="logo-icon" aria-hidden="true"></span>
     <span class="logo-text">StayAdmin</span>
   </a>
-  <div class="login-part">
-    <span class="admin-name">Admin</span>
-    <a class="button" routerLink="/">
-      <img class="button-icon" src="/icons/kilepes.svg">
-      <span class="no-mobil">Kijelentkezés</span>
-    </a>
-  </div>
+  @if (authService.isLoggedIn) {
+    <div class="login-part">
+      <span class="admin-name">{{ authService.username }}</span>
+
+      <button
+        class="button"
+        type="button"
+        (click)="logout()"
+        aria-label="Kijelentkezés"
+        title="Kijelentkezés"
+      >
+        <img class="button-icon" src="/icons/kilepes.svg" alt="">
+        <span class="no-mobil">Kijelentkezés</span>
+      </button>
+    </div>
+  }
 </header>
 
-<div class="full-content">
-  <nav class="primary-nav">
-    <a class="primary-nav-item" 
-        routerLink="/summary"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page"
-        aria-label="Áttekintés"
-        title="Áttekintés">
-      <span class="nav-icon icon-summary" aria-hidden="true"></span>
-      <span class="nav-text">Áttekintés</span>
-    </a>
-    <a class="primary-nav-item" 
-        routerLink="/stays"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page"
-        aria-label="Szálláshelyek"
-        title="Szálláshelyek">
-      <span class="nav-icon icon-stays" aria-hidden="true"></span>
-      <span class="nav-text">Szálláshelyek</span>
-    </a>
-    <a class="primary-nav-item" 
-        routerLink="/booking"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page"
-        aria-label="Foglalások"
-        title="Foglalások">
-      <span class="nav-icon icon-booking" aria-hidden="true"></span>
-      <span class="nav-text">Foglalások</span>
-    </a>
-    <a class="primary-nav-item" 
-        routerLink="/guests"
-        routerLinkActive="active"
-        ariaCurrentWhenActive="page"
-        aria-label="Vendégek"
-        title="Vendégek">
-      <span class="nav-icon icon-guests" aria-hidden="true"></span>
-      <span class="nav-text">Vendégek</span>
-    </a>
-  </nav>
+<div class="full-content" [class.logged-out]="!authService.isLoggedIn">
+  @if (authService.isLoggedIn) {
+    <nav class="primary-nav">
+      <a class="primary-nav-item" 
+          routerLink="/summary"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          aria-label="Áttekintés"
+          title="Áttekintés">
+        <span class="nav-icon icon-summary" aria-hidden="true"></span>
+        <span class="nav-text">Áttekintés</span>
+      </a>
+      <a class="primary-nav-item" 
+          routerLink="/stays"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          aria-label="Szálláshelyek"
+          title="Szálláshelyek">
+        <span class="nav-icon icon-stays" aria-hidden="true"></span>
+        <span class="nav-text">Szálláshelyek</span>
+      </a>
+      <a class="primary-nav-item" 
+          routerLink="/booking"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          aria-label="Foglalások"
+          title="Foglalások">
+        <span class="nav-icon icon-booking" aria-hidden="true"></span>
+        <span class="nav-text">Foglalások</span>
+      </a>
+      <a class="primary-nav-item" 
+          routerLink="/guests"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          aria-label="Vendégek"
+          title="Vendégek">
+        <span class="nav-icon icon-guests" aria-hidden="true"></span>
+        <span class="nav-text">Vendégek</span>
+      </a>
+    </nav>
+  }
   <main class="page-content">
   <router-outlet></router-outlet>
 </main>

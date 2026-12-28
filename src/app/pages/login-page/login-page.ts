@@ -40,6 +40,7 @@ export class LoginPage {
     this.authService.login(username, password).subscribe({
       next: (result) => {
         localStorage.setItem('token', result.token);
+        localStorage.setItem('username', username);
         this.router.navigateByUrl('/summary');
       },
       error: (error) => {

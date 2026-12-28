@@ -13,4 +13,20 @@ export class AuthService {
       { username, password }
     );
   }
+
+  public logout(): void {
+    localStorage.removeItem('token');
+    localStorage.removeItem('username');
+  }
+
+  public get isLoggedIn(): boolean {
+    return localStorage.getItem('token') !== null;
+  }
+
+  public get username(): string {
+    return localStorage.getItem('username') ?? '';
+  }
+
+
+
 }
