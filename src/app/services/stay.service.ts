@@ -3,6 +3,7 @@ import { inject, Service } from '@angular/core';
 import { Stay, StayDetails } from '../models/stay.model';
 import { API_URL } from './api-url';
 import { getAuthHttpHeaders } from './auth-headers';
+import { StayOverview } from '../models/summary.model';
 
 @Service()
 export class StayService {
@@ -67,6 +68,15 @@ export class StayService {
     );
   }
 
+
+  public getStayOverview(id: string) {
+    return this.httpClient.get<StayOverview>(
+      `${API_URL}/properties/${id}/overview`,
+      {
+        headers: getAuthHttpHeaders(),
+      }
+    );
+  }
 
 
 }
