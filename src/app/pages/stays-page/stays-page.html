@@ -37,6 +37,15 @@
   </form>
 
   <!-- Szálláshelyek listája -->
+
+  @if (isDeleting) {
+    <p role="status">Szálláshely törlése…</p>
+  }
+
+  @if (deleteError) {
+    <p class="field-error" role="alert">{{ deleteError }}</p>
+  }
+
   @if (isLoading) {
     <p role="status">Szálláshelyek betöltése…</p>
   } @else if (loadError) {
@@ -44,7 +53,7 @@
   } @else {
     <div class="stays-list">
       @for (item of stays; track item.id) {
-        <app-stay-card [stay]="item"></app-stay-card>
+        <app-stay-card [stay]="item" (deleteRequested)="deleteStay($event)"></app-stay-card>
       } @empty {
         <p>Nincs megjeleníthető szálláshely.</p>
       }

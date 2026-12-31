@@ -29,7 +29,8 @@ export class StaysPage implements OnInit {
   public stays: Stay[] = [];
   public isLoading = false;
   public loadError = '';
-
+  public isDeleting = false;
+  public deleteError = '';
 
   public ngOnInit(): void {
     this.fetchStays();
@@ -72,6 +73,32 @@ export class StaysPage implements OnInit {
       },
     });
   }
+
+
+  public deleteStay(id: string): void {
+    if (this.isDeleting) { return; }
+
+    this.isDeleting = true;
+    this.deleteError = '';
+
+    this.stayService.deleteStay(id).subscribe({
+      next: () => {
+        this.isDeleting = false;
+        this.fetchStays();
+      },
+      error: (error) => {
+        this.isDeleting = false;
+
+        this.deleteError = error.status === 401
+          ? 'A bejelentkezés érvénytelen vagy lejárt. Jelentkezz be újra!'
+          : 'A szálláshely törlése nem sikerült. Próbáld újra később!';
+
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+
 
 
 

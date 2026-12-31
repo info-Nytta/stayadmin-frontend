@@ -210,15 +210,20 @@
 
   <!-- Űrlapműveletek -->
   <div class="editor-actions">
+    @if (saveError) {
+      <p class="field-error" role="alert">{{ saveError }}</p>
+    }
     <a class="button" routerLink="/stays">Mégse</a>
 
-    <button class="button save-button" type="submit">
-      Mentés
+    <button class="button save-button" type="submit" [disabled]="isSaving || stayForm.disabled" >
+      {{ isSaving ? 'Mentés…' : 'Mentés' }}
     </button>
   </div>
 
 </form>
 
+
+<!--
 <p>Beírt név: {{ stayForm.controls.name.value }}</p>
 <p>Beírt város: {{ stayForm.controls.location.value }}</p>
 <p>Kiválasztott kategória: {{ stayForm.controls.category.value }}</p>
@@ -227,3 +232,4 @@
 <p>Standard ár: {{ stayForm.controls.roomPrices.controls.Standard.value }}</p>
 <p>Superior ár: {{ stayForm.controls.roomPrices.controls.Superior.value }}</p>
 <p>Családi ár: {{ stayForm.controls.roomPrices.controls.Family.value }}</p>
+-->
