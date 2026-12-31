@@ -12,123 +12,141 @@
         id="summary-stay"
         #staySelect
         [value]="selectedStayId"
-        (change)="selectedStayId = staySelect.value"
-        >
-        <option value="">Összes szálláshely</option>
-        <option value="1">Levendula Hotel · Budapest</option>
-        <option value="2">Panoráma Panzió · Eger</option>
+        [disabled]="stays.length === 0 || isOverviewLoading"
+        (change)="onStayChange(staySelect.value)"
+      >
+        <option value="" disabled>Válassz szálláshelyet</option>
+
+        @for (stay of stays; track stay.id) {
+          <option [value]="stay.id">
+            {{ stay.name }} · {{ stay.location }}
+          </option>
+        }
       </select>
     </div>
   </header>
 
-  <div class="summary-grid overview-summary">
+  @if (staysError) {
+    <p class="field-error" role="alert">{{ staysError }}</p>
+  }
 
-    <div class="summary-card">
-      <span
-        class="summary-icon summary-icon-calendar"
-        aria-hidden="true"
-      ></span>
 
-      <div class="summary-content">
-        <span>Összes foglalás</span>
-        <strong>{{ selectedTotalBookings }}</strong>
+  @if (isOverviewLoading) { <p role="status">Áttekintés betöltése…</p> } 
+  @else if (overviewError) { <p class="field-error" role="alert">{{ overviewError }}</p> } 
+  @else if (overview) {
+
+    <div class="summary-grid overview-summary">
+
+      <!-- eleinte jó ötletnek tűnt...   
+      <div class="summary-card">
+        <span
+          class="summary-icon summary-icon-calendar"
+          aria-hidden="true"
+        ></span>
+
+        <div class="summary-content">
+          <span>Összes foglalás</span>
+          <strong>{{ selectedTotalBookings }}</strong>
+        </div>
+      </div> -->
+
+      <div class="summary-card">
+        <span
+          class="summary-icon summary-icon-calendar"
+          aria-hidden="true"
+        ></span>
+
+        <div class="summary-content">
+          <span>Mai foglalások</span>
+          <strong>{{ overview.today.booked }}</strong>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <span
+          class="summary-icon summary-icon-arrival"
+          aria-hidden="true"
+        ></span>
+
+        <div class="summary-content">
+          <span>Mai érkezések</span>
+          <strong>{{ overview.today.checkIns }}</strong>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <span
+          class="summary-icon summary-icon-departure"
+          aria-hidden="true"
+        ></span>
+
+        <div class="summary-content">
+          <span>Mai távozások</span>
+          <strong>{{ overview.today.checkOuts }}</strong>
+        </div>
       </div>
     </div>
+  }
 
-    <div class="summary-card">
-      <span
-        class="summary-icon summary-icon-calendar"
-        aria-hidden="true"
-      ></span>
+  @if (overview) {
+    <section class="recent-bookings" aria-labelledby="recent-bookings-title">
+      <header class="recent-bookings-heading">
+        <h2 id="recent-bookings-title">Legutóbbi foglalások</h2>
+      </header>
 
-      <div class="summary-content">
-        <span>Mai foglalások</span>
-        <strong>{{ selectedToday.booked }}</strong>
-      </div>
-    </div>
-
-    <div class="summary-card">
-      <span
-        class="summary-icon summary-icon-arrival"
-        aria-hidden="true"
-      ></span>
-
-      <div class="summary-content">
-        <span>Mai érkezések</span>
-        <strong>{{ selectedToday.checkIns }}</strong>
-      </div>
-    </div>
-
-    <div class="summary-card">
-      <span
-        class="summary-icon summary-icon-departure"
-        aria-hidden="true"
-      ></span>
-
-      <div class="summary-content">
-        <span>Mai távozások</span>
-        <strong>{{ selectedToday.checkOuts }}</strong>
-      </div>
-    </div>
-  </div>
-
-  <section class="recent-bookings" aria-labelledby="recent-bookings-title">
-    <header class="recent-bookings-heading">
-      <h2 id="recent-bookings-title">Legutóbbi foglalások</h2>
-    </header>
-
-    <div class="table-wrapper">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th scope="col">Azonosító</th>
-            <th scope="col">Vendég</th>
-            <th scope="col">Szálláshely</th>
-            <th scope="col">Érkezés</th>
-            <th scope="col">Távozás</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          @for (booking of selectedRecentBookings; track booking.id) {
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
             <tr>
-              <td class="booking-id">#{{ booking.id }}</td>
-              <td><strong>{{ booking.guestName }}</strong></td>
-              <td>{{ booking.propertyName }}</td>
-              <td>{{ booking.start | date:'yyyy. MM. dd.' }}</td>
-              <td>{{ booking.end | date:'yyyy. MM. dd.' }}</td>
+              <th scope="col">Azonosító</th>
+              <th scope="col">Vendég</th>
+              <th scope="col">Szálláshely</th>
+              <th scope="col">Érkezés</th>
+              <th scope="col">Távozás</th>
             </tr>
-          } @empty {
-            <tr>
-              <td colspan="5" class="table-empty">
-                Ehhez a szálláshelyhez még nincs foglalás.
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+
+          <tbody>
+            @for (booking of selectedRecentBookings; track booking.id) {
+              <tr>
+                <td class="booking-id">#{{ booking.id.replace('booking-', '') }}</td>
+                <td><strong>{{ booking.guestName }}</strong></td>
+                <td>{{ booking.propertyName }}</td>
+                <td>{{ booking.start | date:'yyyy. MM. dd.' }}</td>
+                <td>{{ booking.end | date:'yyyy. MM. dd.' }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="table-empty">
+                  Ehhez a szálláshelyhez még nincs foglalás.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  @if (overview) {
+    <section class="upcoming-arrivals" aria-labelledby="upcoming-title">
+      <header class="upcoming-heading">
+        <h2 id="upcoming-title">Közelgő érkezések</h2>
+        <p>A következő 2 napban</p>
+      </header>
+
+    <div class="arrival-grid">
+      @for (arrival of selectedUpcomingArrivals; track arrival) {
+        <app-arrival-card [arrival]="arrival"></app-arrival-card>
+      } @empty {
+        <p class="arrival-empty">
+          A következő két napban nincs érkezés.
+        </p>
+      }
     </div>
-  </section>
+    </section>
+  }
 
-
-  <section class="upcoming-arrivals" aria-labelledby="upcoming-title">
-    <header class="upcoming-heading">
-      <h2 id="upcoming-title">Közelgő érkezések</h2>
-      <p>A következő 2 napban</p>
-    </header>
-
-  <div class="arrival-grid">
-    @for (arrival of selectedUpcomingArrivals; track arrival.id) {
-      <app-arrival-card [arrival]="arrival"></app-arrival-card>
-    } @empty {
-      <p class="arrival-empty">
-        A következő két napban nincs érkezés.
-      </p>
-    }
-  </div>
-
-
-  </section>
 
   <!-- 
   <p>Kiválasztott azonosító: {{ selectedStayId || 'összes' }}</p> 

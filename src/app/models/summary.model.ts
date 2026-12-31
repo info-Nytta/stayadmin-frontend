@@ -15,10 +15,15 @@ export interface RecentBooking {
 }
 
 export interface UpcomingArrival {
-  id: string;
-  propertyId: string;
   imageUrl: string;
   guestName: string;
   propertyName: string;
   date: string;
+}
+
+
+export interface StayOverview {
+  today: TodaySummary;
+  recentBookings: Omit<RecentBooking, 'propertyId' | 'createdAt'>[];
+  upcomingCheckIns: UpcomingArrival[];
 }
