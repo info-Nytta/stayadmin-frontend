@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef, inject, OnInit } from '@angular/core';
 import { Booking } from '../../models/booking.model';
 import { DatePipe } from '@angular/common';
+import { BookingService } from '../../services/booking.service';
 
 @Component({
   imports: [DatePipe],
@@ -8,34 +9,70 @@ import { DatePipe } from '@angular/common';
   styleUrl: './booking-page.scss',
   templateUrl: './booking-page.html',
 })
-export class BookingPage {
 
-  public bookings: Booking[] = [
-      {
-        id: '1',
-        guestName: 'Kovács Anna',
-        propertyName: 'Levendula Hotel',
-        start: '2027-01-10',
-        end: '2027-01-13',
-        status: 'Pending',
+export class BookingPage implements OnInit {
+
+  private readonly bookingService = inject(BookingService);
+  private readonly cdr = inject(ChangeDetectorRef);
+
+  public bookings: Booking[] = [];
+  public isLoading = false;
+  public loadError = '';
+
+  public ngOnInit(): void {
+    this.fetchBookings();
+  }
+
+  private fetchBookings(): void {
+    this.isLoading = true;
+    this.loadError = '';
+    this.cdr.markForCheck();
+
+    this.bookingService.getAllBookings().subscribe({
+      next: (bookings) => {
+        this.bookings = bookings;
+        this.isLoading = false;
+        this.cdr.markForCheck();
       },
-      {
-        id: '2',
-        guestName: 'Nagy Péter',
-        propertyName: 'Panoráma Panzió',
-        start: '2027-01-15',
-        end: '2027-01-18',
-        status: 'Confirmed',
+      error: (error) => {
+        this.bookings = [];
+        this.isLoading = false;
+
+        this.loadError = error.status === 401
+          ? 'A bejelentkezés érvénytelen vagy lejárt. Jelentkezz be újra!'
+          : 'A foglalások betöltése nem sikerült. Próbáld újra később!';
+
+        this.cdr.markForCheck();
       },
-      {
-        id: '3',
-        guestName: 'Szabó Eszter',
-        propertyName: 'Levendula Hotel',
-        start: '2027-01-20',
-        end: '2027-01-22',
-        status: 'Cancelled',
-      },
-    ];
+    });
+  }
+
+  // public bookings: Booking[] = [
+  //     {
+  //       id: '1',
+  //       guestName: 'Kovács Anna',
+  //       propertyName: 'Levendula Hotel',
+  //       start: '2027-01-10',
+  //       end: '2027-01-13',
+  //       status: 'Pending',
+  //     },
+  //     {
+  //       id: '2',
+  //       guestName: 'Nagy Péter',
+  //       propertyName: 'Panoráma Panzió',
+  //       start: '2027-01-15',
+  //       end: '2027-01-18',
+  //       status: 'Confirmed',
+  //     },
+  //     {
+  //       id: '3',
+  //       guestName: 'Szabó Eszter',
+  //       propertyName: 'Levendula Hotel',
+  //       start: '2027-01-20',
+  //       end: '2027-01-22',
+  //       status: 'Cancelled',
+  //     },
+  //   ];
 
     public statusLabels = {
       Pending: 'Függőben',
