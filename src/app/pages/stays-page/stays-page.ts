@@ -1,18 +1,30 @@
-import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit, DestroyRef } from '@angular/core';
 import { Stay } from '../../models/stay.model';
 import { StayCard } from '../../components/stay-card/stay-card';
 import { RouterLink } from '@angular/router';
 import { StayService } from '../../services/stay.service';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-stays-page',
-  imports: [StayCard, RouterLink],
+  imports: [StayCard, RouterLink, ReactiveFormsModule],
   templateUrl: './stays-page.html',
   styleUrl: './stays-page.scss',
 })
+
 export class StaysPage implements OnInit {
   private readonly stayService = inject(StayService);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
+  
+  private readonly formBuilder = inject(FormBuilder);
+  public readonly filterForm = this.formBuilder.nonNullable.group({
+    name: '',
+    category: '',
+  });
+
 
   public stays: Stay[] = [];
   public isLoading = false;
@@ -21,13 +33,28 @@ export class StaysPage implements OnInit {
 
   public ngOnInit(): void {
     this.fetchStays();
+
+    this.filterForm.controls.name.valueChanges
+      .pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => {
+        this.fetchStays();
+      });
   }
+
+
 
   private fetchStays(): void {
     this.isLoading = true;
     this.loadError = '';
+    this.cdr.markForCheck();
 
-    this.stayService.getAllStays().subscribe({
+    const { name, category } = this.filterForm.getRawValue();
+
+    this.stayService.getAllStays(name, category).subscribe({
       next: (stays) => {
         this.stays = stays;
         this.isLoading = false;

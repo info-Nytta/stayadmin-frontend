@@ -6,7 +6,7 @@
   >
 
   <div class="stay-body">
-    <span class="stay-category">{{ stay.category }}</span>
+    <span class="stay-category">{{ categoryLabels[stay.category] ?? stay.category }}</span>
 
     <h2>{{ stay.name }}</h2>
 
