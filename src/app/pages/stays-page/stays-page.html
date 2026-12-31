@@ -9,14 +9,15 @@
     </a>
   </header>
 
-  <!-- Kereső és kategóriaválasztó – egyelőre csak megjelenés -->
-  <div class="filter-bar">
+  <form class="filter-bar" [formGroup]="filterForm" (ngSubmit)="fetchStays()">
+
     <div class="field">
       <label for="stay-search">Keresés név alapján</label>
 
       <input
         type="search"
         id="stay-search"
+        formControlName="name"
         placeholder="Szálláshely neve…"
       >
     </div>
@@ -24,7 +25,7 @@
     <div class="field">
       <label for="stay-category">Kategória</label>
 
-      <select id="stay-category">
+      <select id="stay-category" formControlName="category" (change)="fetchStays()">
         <option value="">Összes kategória</option>
         <option value="Hotel">Hotel</option>
         <option value="Pension">Panzió</option>
@@ -32,12 +33,34 @@
         <option value="Guesthouse">Vendégház</option>
       </select>
     </div>
-  </div>
+
+  </form>
 
   <!-- Szálláshelyek listája -->
-  <div class="stays-list">
-    @for (item of stays; track item.id) {
-      <app-stay-card [stay]="item"></app-stay-card>
-    }
-  </div>
+
+  @if (isDeleting) {
+    <p role="status">Szálláshely törlése…</p>
+  }
+
+  @if (deleteError) {
+    <p class="field-error" role="alert">{{ deleteError }}</p>
+  }
+
+  @if (isLoading) {
+    <p role="status">Szálláshelyek betöltése…</p>
+  } @else if (loadError) {
+    <p class="field-error" role="alert">{{ loadError }}</p>
+  } @else {
+    <div class="stays-list">
+      @for (item of stays; track item.id) {
+        <app-stay-card [stay]="item" (deleteRequested)="deleteStay($event)"></app-stay-card>
+      } @empty {
+        <p>Nincs megjeleníthető szálláshely.</p>
+      }
+    </div>
+  }
+
+
+
+
 </section>

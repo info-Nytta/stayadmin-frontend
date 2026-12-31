@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, EventEmitter, Output } from '@angular/core';
 import { Stay } from '../../models/stay.model';
 import { RouterLink } from '@angular/router';
 
@@ -11,4 +11,29 @@ import { RouterLink } from '@angular/router';
 export class StayCard {
   @Input({ required: true })
   public stay!: Stay;
+
+  public readonly categoryLabels: Record<string, string> = {
+    Hotel: 'Hotel',
+    Pension: 'Panzió',
+    Apartment: 'Apartman',
+    Guesthouse: 'Vendégház',
+  };
+
+
+  @Output()
+  public deleteRequested = new EventEmitter<string>();
+
+  public onDelete(): void {
+    const confirmed = window.confirm(
+      `Biztosan törlöd ezt a szálláshelyet: ${this.stay.name}?\n\n` +
+      'A hozzá tartozó foglalások is törlődnek.'
+    );
+
+    if (confirmed) {
+      this.deleteRequested.emit(this.stay.id);
+    }
+  }
+
+
+
 }
