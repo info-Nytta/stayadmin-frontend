@@ -18,6 +18,8 @@ export class BookingPage implements OnInit {
   public bookings: Booking[] = [];
   public isLoading = false;
   public loadError = '';
+  public isUpdating = false;
+  public actionError = '';
 
   public ngOnInit(): void {
     this.fetchBookings();
@@ -107,33 +109,66 @@ export class BookingPage implements OnInit {
       ).length;
     }
 
-    public confirmBooking(booking: Booking): void {
-      if (booking.status !== 'Pending') {
-        return;
-      }
-      const confirmed = confirm(
-        `Biztosan visszaigazolod ${booking.guestName} foglalását?`
-      );
-      if (!confirmed) {
-        return;
-      }
-      booking.status = 'Confirmed';
+
+  public confirmBooking(booking: Booking): void {
+    if (this.isUpdating || booking.status !== 'Pending') { return; }
+
+    const confirmed = confirm(`Biztosan visszaigazolod ${booking.guestName} foglalását?`);
+
+    if (!confirmed) { return; }
+
+    this.isUpdating = true;
+    this.actionError = '';
+
+    this.bookingService.confirmBooking(booking.id).subscribe({
+      next: () => {
+        this.isUpdating = false;
+        this.fetchBookings();
+      },
+      error: (error) => {
+        this.isUpdating = false;
+
+        this.actionError = error.status === 401
+          ? 'A bejelentkezés érvénytelen vagy lejárt. Jelentkezz be újra!'
+          : 'A foglalás visszaigazolása nem sikerült. Próbáld újra később!';
+
+        this.cdr.markForCheck();
+      },
+    });
+  }    
+
+
+  public cancelBooking(booking: Booking): void {
+    if (
+      this.isUpdating ||
+      (booking.status !== 'Pending' && booking.status !== 'Confirmed')
+    ) {
+      return;
     }
 
-    public cancelBooking(booking: Booking): void {
-      if (
-        booking.status !== 'Pending' &&
-        booking.status !== 'Confirmed'
-      ) {
-        return;
-      }
-      const confirmed = confirm(
-        `Biztosan lemondod ${booking.guestName} foglalását?`
-      );
-      if (!confirmed) {
-        return;
-      }
-      booking.status = 'Cancelled';
-    }
+    const confirmed = confirm( `Biztosan lemondod ${booking.guestName} foglalását?`);
 
+    if (!confirmed) {return; }
+
+    this.isUpdating = true;
+    this.actionError = '';
+
+    this.bookingService.cancelBooking(booking.id).subscribe({
+      next: () => {
+        this.isUpdating = false;
+        this.fetchBookings();
+      },
+      error: (error) => {
+        this.isUpdating = false;
+
+        this.actionError = error.status === 401
+          ? 'A bejelentkezés érvénytelen vagy lejárt. Jelentkezz be újra!'
+          : 'A foglalás lemondása nem sikerült. Próbáld újra később!';
+
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+  
 }

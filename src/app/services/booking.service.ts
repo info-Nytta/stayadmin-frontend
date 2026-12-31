@@ -15,4 +15,28 @@ export class BookingService {
     });
   }
 
+
+  public confirmBooking(id: string) {
+    return this.httpClient.post<void>(
+      `${API_URL}/bookings/${id}/confirm`,
+      {},
+      {
+        headers: getAuthHttpHeaders(),
+      }
+    );
+  }
+
+
+
+  public cancelBooking(id: string) {
+    return this.httpClient.post<void>(
+      `${API_URL}/bookings/${id}/cancel`,
+      {},
+      {
+        headers: getAuthHttpHeaders(),
+      }
+    );
+  }
+
+  
 }

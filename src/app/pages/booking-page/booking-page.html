@@ -74,6 +74,10 @@
     </select>
   </div>
 
+
+    @if (actionError) {
+    <p class="field-error" role="alert">{{ actionError }}</p>
+}
     @if (isLoading) {
     <p role="status">Foglalások betöltése…</p>
     } @else if (loadError) {
@@ -128,6 +132,7 @@
                                     aria-label="Visszaigazolás"
                                     title="Visszaigazolás"
                                     (click)="confirmBooking(booking)"
+                                    [disabled]="isUpdating || isLoading"
                                 >
                                     <span class="booking-action-icon" aria-hidden="true"></span>
                                     <span class="action-label">Visszaigazolás</span>
@@ -143,6 +148,7 @@
                                     aria-label="Lemondás"
                                     title="Lemondás"
                                     (click)="cancelBooking(booking)"
+                                    [disabled]="isUpdating || isLoading"
                                 >
                                 <span class="booking-action-icon" aria-hidden="true"></span>
                                 <span class="action-label">Lemondás</span>
