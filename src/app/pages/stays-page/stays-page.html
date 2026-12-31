@@ -35,9 +35,21 @@
   </div>
 
   <!-- Szálláshelyek listája -->
-  <div class="stays-list">
-    @for (item of stays; track item.id) {
-      <app-stay-card [stay]="item"></app-stay-card>
-    }
-  </div>
+  @if (isLoading) {
+    <p role="status">Szálláshelyek betöltése…</p>
+  } @else if (loadError) {
+    <p class="field-error" role="alert">{{ loadError }}</p>
+  } @else {
+    <div class="stays-list">
+      @for (item of stays; track item.id) {
+        <app-stay-card [stay]="item"></app-stay-card>
+      } @empty {
+        <p>Nincs megjeleníthető szálláshely.</p>
+      }
+    </div>
+  }
+
+
+
+
 </section>
