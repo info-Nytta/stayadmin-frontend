@@ -27,8 +27,8 @@
           placeholder="Pl. Hotel Panoráma"
           required>
         @if (
-          stayForm.controls.name.touched &&
-          stayForm.controls.name.hasError('required')
+            stayForm.controls.name.touched &&
+            stayForm.controls.name.invalid
           ) {
             <p class="field-error">A szálláshely nevét kötelező megadni.</p>
         }
@@ -44,8 +44,8 @@
           placeholder="Pl. Eger"
           required>
         @if (
-            stayForm.controls.location.touched &&
-            stayForm.controls.location.hasError('required')
+            stayForm.controls.name.touched &&
+            stayForm.controls.name.invalid
           ) {
             <p class="field-error">A várost kötelező megadni.</p>
         }
@@ -82,8 +82,8 @@
           placeholder="Utca, házszám"
           required>
         @if (
-            stayForm.controls.address.touched &&
-            stayForm.controls.address.hasError('required')
+            stayForm.controls.name.touched &&
+            stayForm.controls.name.invalid
           ) {
             <p class="field-error">A címet kötelező megadni.</p>
         }
@@ -194,18 +194,22 @@
 
     <p class="field-hint">A szálláshelyet bemutató kép webcíme.</p>
 
-    @if (stayForm.controls.imageUrl.value) {
+    @if (stayForm.controls.imageUrl.value && !imageFailed) {
       <img
         class="image-preview"
         [src]="stayForm.controls.imageUrl.value"
         alt="A szálláshely képe"
+        (error)="imageFailed = true"
       >
     } @else {
       <div class="image-placeholder">
         <img src="/icons/kep.svg" alt="" width="36" height="36">
-        <span>Képelőnézet</span>
+        <span>
+          {{ imageFailed ? 'A kép nem tölthető be.' : 'Képelőnézet' }}
+        </span>
       </div>
     }
+
   </section>
 
   <!-- Űrlapműveletek -->
@@ -221,15 +225,3 @@
   </div>
 
 </form>
-
-
-<!--
-<p>Beírt név: {{ stayForm.controls.name.value }}</p>
-<p>Beírt város: {{ stayForm.controls.location.value }}</p>
-<p>Kiválasztott kategória: {{ stayForm.controls.category.value }}</p>
-<p>Beírt cím: {{ stayForm.controls.address.value }}</p>
-<p>Beírt leírás: {{ stayForm.controls.description.value }}</p>
-<p>Standard ár: {{ stayForm.controls.roomPrices.controls.Standard.value }}</p>
-<p>Superior ár: {{ stayForm.controls.roomPrices.controls.Superior.value }}</p>
-<p>Családi ár: {{ stayForm.controls.roomPrices.controls.Family.value }}</p>
--->

@@ -52,3 +52,18 @@
   background-color: currentColor;
   mask: url("/icons/naptar.svg") center / contain no-repeat;
 }
+
+.arrival-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  color: var(--muted);
+}
+
+.arrival-placeholder-icon {
+  width: 32px;
+  height: 32px;
+  background-color: currentColor;
+  mask: url("/icons/kep.svg") center / contain no-repeat;
+}

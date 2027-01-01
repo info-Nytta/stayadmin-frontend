@@ -141,3 +141,19 @@
 .delete-icon {
   --stay-icon: url("/icons/torles.svg");
 }
+
+.stay-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stay-image-placeholder .placeholder-icon {
+  --stay-icon: url("/icons/kep.svg");
+  width: 36px;
+  height: 36px;
+}

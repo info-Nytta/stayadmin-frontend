@@ -48,34 +48,6 @@ export class BookingPage implements OnInit {
       },
     });
   }
-
-  // public bookings: Booking[] = [
-  //     {
-  //       id: '1',
-  //       guestName: 'Kovács Anna',
-  //       propertyName: 'Levendula Hotel',
-  //       start: '2027-01-10',
-  //       end: '2027-01-13',
-  //       status: 'Pending',
-  //     },
-  //     {
-  //       id: '2',
-  //       guestName: 'Nagy Péter',
-  //       propertyName: 'Panoráma Panzió',
-  //       start: '2027-01-15',
-  //       end: '2027-01-18',
-  //       status: 'Confirmed',
-  //     },
-  //     {
-  //       id: '3',
-  //       guestName: 'Szabó Eszter',
-  //       propertyName: 'Levendula Hotel',
-  //       start: '2027-01-20',
-  //       end: '2027-01-22',
-  //       status: 'Cancelled',
-  //     },
-  //   ];
-
     public statusLabels = {
       Pending: 'Függőben',
       Confirmed: 'Visszaigazolt',

@@ -17,10 +17,12 @@ export class LoginPage {
   private readonly cdr = inject(ChangeDetectorRef);
 
   public loginError = '';
+  public isLoggingIn = false;
 
   public readonly loginForm = this.formBuilder.group({
     username: this.formBuilder.nonNullable.control('', [
       Validators.required,
+      Validators.pattern(/\S/),
     ]),
     password: this.formBuilder.nonNullable.control('', [
       Validators.required,
@@ -28,6 +30,7 @@ export class LoginPage {
   });
 
   public login(): void {
+    if (this.isLoggingIn) { return; }
     this.loginError = '';
 
     if (this.loginForm.invalid) {
@@ -36,14 +39,18 @@ export class LoginPage {
     }
 
     const { username, password } = this.loginForm.getRawValue();
+    this.isLoggingIn = true;
 
     this.authService.login(username, password).subscribe({
       next: (result) => {
+        this.isLoggingIn = false;
+        this.cdr.markForCheck();
         localStorage.setItem('token', result.token);
         localStorage.setItem('username', username);
         this.router.navigateByUrl('/summary');
       },
       error: (error) => {
+        this.isLoggingIn = false;
         this.loginError = error.status === 401
           ? 'Helytelen felhasználónév vagy jelszó.'
           : 'A bejelentkezés nem sikerült. Próbáld újra később.';

@@ -1,7 +1,8 @@
-import { Component, inject, ChangeDetectorRef, OnInit } from '@angular/core';
+import { Component, inject, ChangeDetectorRef, OnInit, DestroyRef } from '@angular/core';
 import { ActivatedRoute, RouterLink, Router } from '@angular/router';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { StayService } from '../../services/stay.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [RouterLink, ReactiveFormsModule],
@@ -14,17 +15,19 @@ export class StayEditPage implements OnInit {
   private readonly stayService = inject(StayService);
   private readonly router = inject(Router);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
 
+  public imageFailed = false;
   public isSaving = false;
   public saveError = '';
 
   public stayId = this.route.snapshot.paramMap.get('id');
 
   public stayForm = new FormGroup({
-    name: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
-    location: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+    name: new FormControl('', {nonNullable: true, validators: [Validators.required, Validators.pattern(/\S/) ]}),
+    location: new FormControl('', {nonNullable: true, validators: [Validators.required, Validators.pattern(/\S/)]}),
     category: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
-    address: new FormControl('', {nonNullable: true, validators: [Validators.required]}),
+    address: new FormControl('', {nonNullable: true, validators: [Validators.required, Validators.pattern(/\S/)]}),
     description: new FormControl('', {nonNullable: true}),
     imageUrl: new FormControl('', {nonNullable: true}),
 
@@ -47,6 +50,13 @@ export class StayEditPage implements OnInit {
 
   public ngOnInit(): void {
     const id = this.stayId;
+
+  this.stayForm.controls.imageUrl.valueChanges
+    .pipe(takeUntilDestroyed(this.destroyRef))
+    .subscribe(() => {
+      this.imageFailed = false;
+      this.cdr.markForCheck();
+    });
 
     if (id === null) { return; }
 
@@ -77,11 +87,6 @@ export class StayEditPage implements OnInit {
     this.stayForm.markAllAsTouched();
 
     if (this.stayForm.invalid) { return; }
-
-    // if (this.stayId !== null) {
-    //   this.saveError = 'A szerkesztés mentését még nem kötöttük be.';
-    //   return;
-    // }
 
     const data = this.stayForm.getRawValue();
     const { Standard, Superior, Family } = data.roomPrices;

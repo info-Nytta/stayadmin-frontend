@@ -26,8 +26,13 @@
     </div>
   </header>
 
-  @if (staysError) {
-    <p class="field-error" role="alert">{{ staysError }}</p>
+  @if (isStaysLoading) { <p role="status">Szálláshelyek betöltése…</p> } 
+  @else if (staysError) { <p class="field-error" role="alert">{{ staysError }}</p> } 
+  @else if (stays.length === 0) {
+    <p>
+      Még nincs megjeleníthető szálláshely.
+      Hozz létre egyet a Szálláshelyek oldalon!
+    </p>
   }
 
 
@@ -36,20 +41,6 @@
   @else if (overview) {
 
     <div class="summary-grid overview-summary">
-
-      <!-- eleinte jó ötletnek tűnt...   
-      <div class="summary-card">
-        <span
-          class="summary-icon summary-icon-calendar"
-          aria-hidden="true"
-        ></span>
-
-        <div class="summary-content">
-          <span>Összes foglalás</span>
-          <strong>{{ selectedTotalBookings }}</strong>
-        </div>
-      </div> -->
-
       <div class="summary-card">
         <span
           class="summary-icon summary-icon-calendar"
@@ -146,20 +137,5 @@
     </div>
     </section>
   }
-
-
-  <!-- 
-  <p>Kiválasztott azonosító: {{ selectedStayId || 'összes' }}</p> 
-  @for (booking of selectedRecentBookings; track booking.id) {
-    <p>{{ booking.id }} – {{ booking.guestName }}</p>
-  }
-  @for (arrival of selectedUpcomingArrivals; track arrival.id) {
-    <p>
-      {{ arrival.guestName }} –
-      {{ arrival.date | date:'yyyy.MM.dd.' }}
-    </p>
-  } @empty {
-    <p>A következő két napban nincs érkezés.</p>
-  } -->
 
 </section>
