@@ -1,10 +1,21 @@
 <article class="arrival-card">
-  <img
-    class="arrival-image"
-    [src]="arrival.imageUrl"
-    [alt]="arrival.propertyName"
-  >
-
+  @if (arrival.imageUrl && !imageFailed) {
+    <img
+      class="arrival-image"
+      [src]="arrival.imageUrl"
+      [alt]="arrival.propertyName"
+      (error)="imageFailed = true"
+    >
+  } @else {
+    <div
+      class="arrival-image arrival-image-placeholder"
+      role="img"
+      aria-label="Nincs elérhető kép"
+    >
+      <span class="arrival-placeholder-icon" aria-hidden="true"></span>
+    </div>
+  }
+  
   <div class="arrival-content">
     <h3>{{ arrival.guestName }}</h3>
     <p class="arrival-property">{{ arrival.propertyName }}</p>

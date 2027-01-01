@@ -21,6 +21,12 @@
           placeholder="Add meg a felhasználóneved"
         >
       </div>
+      @if (
+        loginForm.controls.username.touched &&
+        loginForm.controls.username.invalid
+      ) {
+        <p class="field-error">A felhasználónevet kötelező megadni.</p>
+      }
     </div>
 
     <div class="field">
@@ -37,6 +43,12 @@
           placeholder="Add meg a jelszavad"
         >
       </div>
+      @if (
+        loginForm.controls.password.touched &&
+        loginForm.controls.password.hasError('required')
+      ) {
+        <p class="field-error">A jelszót kötelező megadni.</p>
+      }
     </div>
 
     @if (loginError) {
@@ -45,10 +57,15 @@
     </p>
     }
 
-    <button class="button login-submit" type="submit">
-      <span>Bejelentkezés</span>
+    <button
+      class="button login-submit"
+      type="submit"
+      [disabled]="isLoggingIn"
+    >
+      <span>{{ isLoggingIn ? 'Bejelentkezés…' : 'Bejelentkezés' }}</span>
       <span class="login-icon icon-arrow" aria-hidden="true"></span>
     </button>
+
   </form>
 
   <p class="login-footer">Szálláshely-adminisztráció</p>

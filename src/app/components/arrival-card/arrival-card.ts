@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges } from '@angular/core';
 import { UpcomingArrival } from '../../models/summary.model';
 import { DatePipe } from '@angular/common';
 
@@ -8,7 +8,14 @@ import { DatePipe } from '@angular/common';
   styleUrl: './arrival-card.scss',
   templateUrl: './arrival-card.html',
 })
-export class ArrivalCard {
+
+export class ArrivalCard implements OnChanges {
   @Input({ required: true })
   public arrival!: UpcomingArrival;
+
+  public imageFailed = false;
+
+  public ngOnChanges(): void {
+    this.imageFailed = false;
+  }
 }

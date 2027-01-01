@@ -4,7 +4,7 @@ import { StayCard } from '../../components/stay-card/stay-card';
 import { RouterLink } from '@angular/router';
 import { StayService } from '../../services/stay.service';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { debounceTime, distinctUntilChanged, Subscription } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
@@ -15,6 +15,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 })
 
 export class StaysPage implements OnInit {
+
+  private staysRequest: Subscription | null = null;
   private readonly stayService = inject(StayService);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
@@ -48,30 +50,34 @@ export class StaysPage implements OnInit {
 
 
 
-  private fetchStays(): void {
+  public fetchStays(): void {
+    this.staysRequest?.unsubscribe();
+
     this.isLoading = true;
     this.loadError = '';
     this.cdr.markForCheck();
 
     const { name, category } = this.filterForm.getRawValue();
 
-    this.stayService.getAllStays(name, category).subscribe({
-      next: (stays) => {
-        this.stays = stays;
-        this.isLoading = false;
-        this.cdr.markForCheck();
-      },
-      error: (error) => {
-        this.stays = [];
-        this.isLoading = false;
+    this.staysRequest = this.stayService.getAllStays(name, category)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (stays) => {
+          this.stays = stays;
+          this.isLoading = false;
+          this.cdr.markForCheck();
+        },
+        error: (error) => {
+          this.stays = [];
+          this.isLoading = false;
 
-        this.loadError = error.status === 401
-          ? 'A bejelentkezés érvénytelen vagy lejárt. Jelentkezz be újra!'
-          : 'A szálláshelyek betöltése nem sikerült. Próbáld újra később!';
+          this.loadError = error.status === 401
+            ? 'A bejelentkezés érvénytelen vagy lejárt. Jelentkezz be újra!'
+            : 'A szálláshelyek betöltése nem sikerült. Próbáld újra később!';
 
-        this.cdr.markForCheck();
-      },
-    });
+          this.cdr.markForCheck();
+        },
+      });
   }
 
 

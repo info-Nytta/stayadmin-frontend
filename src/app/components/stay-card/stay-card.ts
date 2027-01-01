@@ -1,4 +1,4 @@
-import { Component, Input, EventEmitter, Output } from '@angular/core';
+import { Component, Input, EventEmitter, Output, OnChanges } from '@angular/core';
 import { Stay } from '../../models/stay.model';
 import { RouterLink } from '@angular/router';
 
@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './stay-card.html',
   styleUrl: './stay-card.scss',
 })
-export class StayCard {
+export class StayCard implements OnChanges {
   @Input({ required: true })
   public stay!: Stay;
 
@@ -34,6 +34,11 @@ export class StayCard {
     }
   }
 
+
+  public imageFailed = false;
+  public ngOnChanges(): void {
+    this.imageFailed = false;
+  }
 
 
 }

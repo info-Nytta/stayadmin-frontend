@@ -1,9 +1,17 @@
 <article class="stay-card">
-  <img
-    class="stay-image"
-    [src]="stay.imageUrl"
-    [alt]="stay.name"
-  >
+  @if (stay.imageUrl && !imageFailed) {
+    <img
+      class="stay-image"
+      [src]="stay.imageUrl"
+      [alt]="stay.name"
+      (error)="imageFailed = true"
+    >
+  } @else {
+    <div class="stay-image stay-image-placeholder">
+      <span class="stay-icon placeholder-icon" aria-hidden="true"></span>
+      <span>Nincs elérhető kép</span>
+    </div>
+  }
 
   <div class="stay-body">
     <span class="stay-category">{{ categoryLabels[stay.category] ?? stay.category }}</span>

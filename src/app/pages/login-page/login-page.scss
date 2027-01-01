@@ -99,6 +99,11 @@
   cursor: pointer;
 }
 
+.login-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .login-submit:hover {
   background: var(--primary-hover);
   border-color: var(--primary-hover);
