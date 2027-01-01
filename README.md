@@ -1,59 +1,183 @@
-# StayadminFrontend
+# StayAdmin – Szálláshely-adminisztráció
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Angular-alapú webalkalmazás szálláshelyek és foglalások kezelésére.
+A projekt a Webprogramozás tantárgy beadandó feladataként készül.
 
-## Development server
+A frontend külön futó Express API-val kommunikál.
 
-To start a local development server, run:
+## Technológiák
+
+- Angular és TypeScript
+- HTML és SCSS
+- Angular Router
+- Reactive Forms
+- HttpClient és RxJS
+- SVG ikonok és helyben tárolt Inter betűtípus
+
+## Elkészült funkciók
+
+### Bejelentkezés és kijelentkezés
+
+- Bejelentkezés felhasználónévvel és jelszóval.
+- A kapott token és a felhasználónév tárolása a böngésző localStorage tárhelyén.
+- Bejelentkezéshez kötött oldalak védelme route guarddal.
+- Kijelentkezéskor a tárolt belépési adatok törlése.
+- A védett API-kéréseknél érkező 401-es válasz kezelése:
+  a belépési adatok törlése és átirányítás a bejelentkezési oldalra.
+- Hibás belépési adatok és kapcsolódási hibák jelzése.
+- Üres vagy csak szóközökből álló felhasználónév elutasítása.
+
+### Áttekintés
+
+- Szálláshely kiválasztása.
+- A kiválasztott szálláshely összesítő adatainak megjelenítése.
+- Legutóbbi foglalások megjelenítése.
+- Közelgő érkezések megjelenítése.
+- Betöltési állapotok és hibák jelzése.
+
+### Szálláshelyek
+
+- Szálláshelyek listázása.
+- Keresés név alapján és szűrés kategória szerint.
+- Új szálláshely létrehozása.
+- Meglévő szálláshely adatainak módosítása.
+- Szálláshely törlése.
+- Standard, Superior és Family szobatípusok árainak kezelése.
+- Kötelező mezők ellenőrzése.
+- Csak szóközökből álló név, település és cím elutasítása.
+- Negatív szobaárak elutasítása.
+- Képmegjelenítés és képhibák kezelése.
+
+### Foglalások
+
+- Foglalások listázása.
+- Szűrés státusz alapján.
+- Függőben lévő, visszaigazolt és lemondott foglalások összesítése.
+- Függőben lévő foglalás visszaigazolása.
+- Függőben lévő vagy visszaigazolt foglalás lemondása.
+- Megerősítés kérése a státuszmódosítások előtt.
+- A lista frissítése sikeres módosítás után.
+
+### Felület
+
+- Reszponzív elrendezés.
+- Fejléc, navigáció és lábléc.
+- Aktív menüpont kiemelése.
+- Egységes ikonok és lilás-kék színvilág.
+- Betöltési, mentési és hibaállapotok visszajelzése.
+- Ismételt űrlapbeküldés és párhuzamos státuszmódosítás megakadályozása.
+
+## Fejlesztés alatt
+
+A Vendégek menüpont jelenleg egy „fejlesztés alatt” oldalt jelenít meg.
+A vendégek önálló kezelése még nem készült el.
+
+## Helyi indítás
+
+### Előfeltételek
+
+- A projekt Angular-verziójával kompatibilis Node.js és npm.
+- Git.
+- A különálló Express API és annak működő konfigurációja.
+
+### A frontend letöltése
 
 ```bash
-ng serve
+git clone https://github.com/info-Nytta/stayadmin-frontend.git
+cd stayadmin-frontend
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Függőségek telepítése
 
 ```bash
-ng generate component component-name
+npm ci
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### API-kapcsolat
+
+Az API alapcíme a következő fájlban állítható be:
+
+`src/app/services/api-url.ts`
+
+Alapértelmezett értéke:
+
+```typescript
+export const API_URL = 'http://localhost:3000';
+```
+
+A backend külön indítandó a saját projektmappájából.
+A frontend indítása önmagában nem indítja el az API-t.
+
+A bejelentkezéshez a backendben létrehozott felhasználó adatai szükségesek.
+
+### Fejlesztői szerver indítása
 
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+Az alkalmazás címe:
 
-To build the project run:
+http://localhost:4200/
+
+Forráskód-módosítás után a fejlesztői szerver automatikusan frissíti az oldalt.
+
+## Build
 
 ```bash
-ng build
+npm run build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+A parancs elkészíti az alkalmazás production buildjét.
+A generált fájlok a `dist/` könyvtárba kerülnek.
 
-## Running unit tests
+## Tesztek
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+A konfigurált tesztfuttató indítása:
 
 ```bash
-ng test
+npm test
 ```
 
-## Running end-to-end tests
+A projekt tesztfájlokat is tartalmaz; ezek megléte önmagában nem jelent
+teljes funkcionális tesztlefedettséget.
 
-For end-to-end (e2e) testing, run:
+## A forráskód felépítése
 
-```bash
-ng e2e
-```
+| Hely | Feladat |
+| --- | --- |
+| `src/app/pages/` | Az alkalmazás oldalai |
+| `src/app/components/` | Újrafelhasználható felületi elemek |
+| `src/app/services/` | API-hívások és bejelentkezés-kezelés |
+| `src/app/models/` | TypeScript adatmodellek |
+| `src/app/guards/` | Bejelentkezéshez kötött útvonalak védelme |
+| `src/app/interceptors/` | HTTP-hibák központi kezelése |
+| `src/app/app.routes.ts` | Útvonalak és átirányítások |
+| `src/styles.scss` | Globális stílusok |
+| `public/icons/` | SVG ikonok |
+| `public/fonts/` | Helyben tárolt betűtípus |
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Főbb útvonalak
 
-## Additional Resources
+| Útvonal | Oldal |
+| --- | --- |
+| `/login` | Bejelentkezés |
+| `/summary` | Áttekintés |
+| `/stays` | Szálláshelyek |
+| `/stayedit` | Új szálláshely |
+| `/stayedit/:id` | Szálláshely szerkesztése |
+| `/booking` | Foglalások |
+| `/guests` | Vendégek – fejlesztés alatt |
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Az üres és az ismeretlen útvonalak az áttekintésre irányítanak.
+A védett oldalak megnyitásához bejelentkezés szükséges.
+
+## Online demó
+
+Az alkalmazás működése az alábbi címen kipróbálható:
+
+**[StayAdmin – Online demó](https://nytta.hu/ekke/web-prog4-gy/)**
+
+A demó külön repóban karbantartott, PHP API-val működő változat.
+A felület és a főbb funkciók bemutatását szolgálja; az ebben a repóban
+található eredeti frontend Express API-hoz kapcsolódik.
